@@ -177,7 +177,7 @@
   display: none;
 }
 
-:host .body .curriculum-lesson summary:hover {
+:host .body .curriculum-lesson:not([open]) summary:hover {
   background: #edf7f7;
 }
 

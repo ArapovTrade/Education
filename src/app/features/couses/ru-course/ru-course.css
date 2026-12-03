@@ -1270,6 +1270,9 @@ text-transform: none;
   background: #f3c53c;
   color: #131f38;
 }
+.socials a:hover svg.whatsapp-black path {
+  fill: #ffffff !important;
+}
 .socials svg {
   width: 17px;
   height: 17px;

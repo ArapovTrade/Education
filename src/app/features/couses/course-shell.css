@@ -181,8 +181,11 @@
 .body > footer .socials a:hover {
   background: #d7eff2;
   color: var(--ed-ink);
+  
 }
-
+.socials a:hover svg.whatsapp-black path {
+  fill: #ffffff !important;
+}
 .body > footer .socials svg {
   width: 15px;
   height: 15px;

@@ -9,7 +9,9 @@
     flex-direction: column;
     align-items: center;
 }
-
+.footer-title{
+  color: rgba(255, 255, 255, 0.9);;
+}
 .section-head h1 {
  font-family: "Russo One", Sans-serif;
     font-size: 50px;

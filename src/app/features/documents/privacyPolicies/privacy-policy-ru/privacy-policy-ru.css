@@ -21,7 +21,9 @@
         text-align: center;
         margin:0;
 }
-
+.footer-title{
+  color: rgba(255, 255, 255, 0.9);;
+}
 .section-head p {
   font-family: 'Inter', sans-serif;
   text-transform: none;

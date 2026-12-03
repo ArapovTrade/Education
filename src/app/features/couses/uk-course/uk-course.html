@@ -1,849 +1,918 @@
-
 <div class="body">
- <div class="header">
-   <div class="wrap nav">
-     <div class="logo">
-       <img
-         src="/assets/images/ui-kit-arapov-trade-2.png"
-         srcset="
-           /assets/images/ui-kit-arapov-trade-2-300x138.png 300w,
-           /assets/images/ui-kit-arapov-trade-2-768x353.png 768w,
-           /assets/images/ui-kit-arapov-trade-2.png         782w
-         "
-         sizes="174px"
-         width="174"
-         height="80"
-         alt="Курс із трейдингу з наставником"
-         fetchpriority="high"
-         loading="lazy"
-       />
-     </div>
-
-
-     <nav id="course-navigation" class="nav-links" [class.open]="isMenuOpen">
-       <a href="/course-ua#about" (click)="scrollTo($event, 'about')">Приклад</a>
-       <a href="/course-ua#program" (click)="scrollTo($event, 'program')">Програма</a>
-       <a href="/course-ua#join" (click)="scrollTo($event, 'join')">Тарифи</a>
-       <a href="/course-ua#author" (click)="scrollTo($event, 'author')">Про автора</a>
-     </nav>
-     <div class="nav-right">
-       <app-language-switcher />
-
-
-       <button
-         id="burgerBtn"
-         type="button"
-         aria-label="Меню"
-         aria-controls="course-navigation"
-         [attr.aria-expanded]="isMenuOpen"
-         class="burger"
-         (click)="toggleMenu()"
-         [class.open]="isMenuOpen"
-       ></button>
-     </div>
-   </div>
- </div>
-
-
- <section class="hero">
-   <div class="wrap">
-     <div class="hero-copy">
-       <div class="eyebrow">Курс Ігоря Арапова зі структури ціни й обсягу</div>
-       <h1>
-         <span>Швидкий старт</span>&ngsp;
-         <span>у трейдингу</span>
-       </h1>
-       <p>
-         Навчіться визначати тренд, діапазон і ключові рівні на графіку. Зіставляйте рух ціни
-         з обсягом, щоб зрозуміти, де шукати вхід, де поставити стоп і коли пропустити угоду.
-       </p>
-       <p>
-         Навчайтеся самостійно у власному темпі, у мінігрупі з перевіркою завдань
-         або індивідуально.
-       </p>
-       <div class="hero-cta">
-         <a href="/course-ua#join" (click)="scrollTo($event, 'join')" class="btn btn-primary"
-           >Порівняти формати</a
-         >
-         <a href="/course-ua#program" (click)="scrollTo($event, 'program')" class="btn btn-outline"
-           >Переглянути програму</a
-         >
-       </div>
-     </div>
-     <div class="hero-visual">
-       <div class="course-portrait">
-         <img src="/assets/images/course/igor-at-laptop-retouched.jpg" width="1536" height="1022"
-           alt="Ігор Арапов за ноутбуком" fetchpriority="high" />
-       </div>
-     </div>
-   </div>
- </section>
-
-
- <section id="about" class="course-workshop" aria-labelledby="course-workshop-title">
-   <div class="wrap">
-     <div class="section-head">
-       <div class="eyebrow">Завдання з графіком</div>
-       <h2 id="course-workshop-title">Ціна пробила рівень. <span class="accent-teal">Що далі?</span></h2>
-       <p class="lead">Ліворуч ціна пробиває рівень угору, праворуч - униз. В обох випадках вона повертається до тієї самої зони.</p>
-     </div>
-     <div class="workshop-grid">
-       <figure id="course-example" class="course-example">
-         <img src="/assets/images/course/breakout-retest-uk-pair.webp" width="2400" height="1200"
-           alt="Ліворуч пробій угору й повернення до підтримки. Праворуч пробій униз і повернення до опору."
-           loading="lazy" />
-         <figcaption>
-           Та сама зона може стати підтримкою після пробою вгору й опором після пробою вниз.
-         </figcaption>
-       </figure>
-
-       <div class="workshop-question">
-         <h3 id="workshop-question-title">Що перевірите спочатку?</h3>
-         <div class="workshop-options" role="group" aria-labelledby="workshop-question-title">
-           <button type="button" [attr.aria-pressed]="chartChoice === 'breakout'"
-             (click)="chartChoice = 'breakout'">Сам пробій</button>
-           <button type="button" [attr.aria-pressed]="chartChoice === 'retest'"
-             (click)="chartChoice = 'retest'">Повернення до рівня</button>
-         </div>
-         <div class="workshop-result" aria-live="polite" aria-atomic="true">
-           @switch (chartChoice) {
-             @case ('breakout') {
-               <p><strong>Пробій показує, що ціна вийшла із зони.</strong> Перевірте, чи вона втрималася за її межами. Якщо ціна одразу повернулася до діапазону, підстав для входу на пробої менше.</p>
-             }
-             @case ('retest') {
-               <p><strong>Коли ціна повертається, подивіться на її реакцію біля зони.</strong> Утримання рівня й повернення до діапазону - різні сценарії. Порівняйте обсяг на пробої й під час повернення.</p>
-             }
-             @default {
-               <p>Оберіть, із чого почнете розбір, і подивіться, що цей крок допомагає оцінити.</p>
-             }
-           }
-         </div>
-         <a class="workshop-link" href="/course-ua#program" (click)="scrollTo($event, 'program')">
-           Де це в програмі <span aria-hidden="true">↓</span>
-         </a>
-       </div>
-     </div>
-   </div>
- </section>
-
- <section id="program" class="program" aria-labelledby="course-curriculum-title">
-   <div class="wrap">
-     <div class="section-head">
-       <h2 id="course-curriculum-title">Програма курсу в записі</h2>
-       <p class="lead">6 ключових тем у 7 відеоуроках. Від роботи біржі до розбору входів і виходів на графіку.</p>
-     </div>
-     <div class="curriculum-layout">
-       <ol class="curriculum-list" role="list">
-         @for (lesson of recordedLessons; track lesson.title) {
-           <li>
-             <details class="curriculum-lesson" name="recorded-course-lessons">
-               <summary>
-                 <span class="lesson-number" aria-hidden="true">{{ lesson.number }}</span>
-                 <span>{{ lesson.title }}</span>
-                 <span class="lesson-toggle" aria-hidden="true"></span>
-               </summary>
-               <p>{{ lesson.description }}</p>
-             </details>
-           </li>
-         }
-       </ol>
-       <aside class="course-kit" aria-labelledby="course-kit-title">
-         <img class="course-kit-art" src="/assets/images/course/course-guide-art.webp"
-           width="2048" height="768" alt="" loading="lazy" />
-         <div class="course-kit-content">
-           <h3 id="course-kit-title">Посібник із розборами графіків</h3>
-           <p>У посібнику є розмічені графіки, завдання й відповіді для самоперевірки. Посилання ведуть одразу до потрібних фрагментів уроків.</p>
-           <dl>
-             <div><dt>розділи</dt><dd>32</dd></div>
-             <div><dt>посилання на фрагменти уроків</dt><dd>34</dd></div>
-             <div><dt>етапів із самоперевіркою</dt><dd>7</dd></div>
-           </dl>
-         </div>
-       </aside>
-     </div>
-   </div>
- </section>
-
- <section id="youtube" class="youtube-section">
-   <div class="wrap">
-     <div class="section-head youtube-head">
-       <h2>Відкриті відео Ігоря Арапова</h2>
-     </div>
-
-
-     <div class="youtube-grid">
-       <article class="video-card">
-         <div class="video-thumb">
-           @if (activeVideo === 'tmiHem6NOZs') {
-             <iframe
-             width="560"
-             height="315"
-             src="https://www.youtube.com/embed/tmiHem6NOZs?autoplay=1&si=qutp77YHhyLwOpZp"
-             title="Як провести першу угоду на навчальному рахунку"
-             loading="lazy"
-             frameborder="0"
-             allow="
-               accelerometer;
-               autoplay;
-               clipboard-write;
-               encrypted-media;
-               gyroscope;
-               picture-in-picture;
-               web-share;
-             "
-             referrerpolicy="strict-origin-when-cross-origin"
-             allowfullscreen
-           ></iframe>
-           } @else {
-             <button type="button" class="video-cover" aria-label="Відтворити на YouTube. Як провести першу угоду на навчальному рахунку"
-               (click)="activeVideo = 'tmiHem6NOZs'">
-               <img src="/assets/images/course/video-tmiHem6NOZs-uk-v2.webp" alt="" loading="lazy" />
-               <span class="video-play-icon" aria-hidden="true"></span>
-             </button>
-           }
-         </div>
-         <div class="video-meta">
-           <h3><a href="https://youtu.be/tmiHem6NOZs" target="_blank" rel="noopener">Перша угода на навчальному рахунку</a></h3>
-         </div>
-       </article>
-
-       <article class="video-card">
-         <div class="video-thumb video-thumb--1">
-           @if (activeVideo === 'fcRKxFr-EW4') {
-             <iframe
-             width="560"
-             height="315"
-             src="https://www.youtube.com/embed/fcRKxFr-EW4?autoplay=1&si=G8_BaHgjkv7nou__"
-             title="Як учень почав вивчати трейдинг у 73 роки"
-             loading="lazy"
-             frameborder="0"
-             allow="
-               accelerometer;
-               autoplay;
-               clipboard-write;
-               encrypted-media;
-               gyroscope;
-               picture-in-picture;
-               web-share;
-             "
-             referrerpolicy="strict-origin-when-cross-origin"
-             allowfullscreen
-           ></iframe>
-           } @else {
-             <button type="button" class="video-cover video-cover--center-play" aria-label="Відтворити на YouTube. Як учень почав вивчати трейдинг у 73 роки"
-               (click)="activeVideo = 'fcRKxFr-EW4'">
-               <img src="/assets/images/course/video-fcRKxFr-EW4-uk.webp" alt="" loading="lazy" />
-               <span class="video-play-icon" aria-hidden="true"></span>
-             </button>
-           }
-         </div>
-
-
-         <div class="video-meta">
-           <h3><a href="https://youtu.be/fcRKxFr-EW4" target="_blank" rel="noopener">Трейдинг у 73 роки. Історія учня</a></h3>
-         </div>
-       </article>
-
-       <article class="video-card">
-         <div class="video-thumb video-thumb--3">
-           @if (activeVideo === 'ZKM7erNi_xA') {
-             <iframe
-             width="560"
-             height="315"
-             src="https://www.youtube.com/embed/ZKM7erNi_xA?autoplay=1&si=hdHfkCk3yP0LJNqe"
-             title="Як працює біржа. Заявки, ф’ючерси, короткі позиції й торгові сесії"
-             loading="lazy"
-             frameborder="0"
-             allow="
-               accelerometer;
-               autoplay;
-               clipboard-write;
-               encrypted-media;
-               gyroscope;
-               picture-in-picture;
-               web-share;
-             "
-             referrerpolicy="strict-origin-when-cross-origin"
-             allowfullscreen
-           ></iframe>
-           } @else {
-             <button type="button" class="video-cover" aria-label="Відтворити на YouTube. Як працює біржа. Заявки, ф’ючерси, короткі позиції й торгові сесії"
-               (click)="activeVideo = 'ZKM7erNi_xA'">
-               <img src="/assets/images/course/video-ZKM7erNi_xA-uk.webp" alt="" loading="lazy" />
-               <span class="video-play-icon" aria-hidden="true"></span>
-             </button>
-           }
-         </div>
-         <div class="video-meta">
-           <h3><a href="https://youtu.be/ZKM7erNi_xA" target="_blank" rel="noopener">Як працює біржа</a></h3>
-         </div>
-       </article>
-
-       <article class="video-card">
-         <div class="video-thumb video-thumb--4">
-           @if (activeVideo === 'hch9D_3hVrg') {
-             <iframe
-             width="560"
-             height="315"
-             src="https://www.youtube.com/embed/hch9D_3hVrg?autoplay=1&si=VZHw41EvDH21hMIX"
-             title="Технічний аналіз із нуля. Рівні, патерни й хибний пробій"
-             loading="lazy"
-             frameborder="0"
-             allow="
-               accelerometer;
-               autoplay;
-               clipboard-write;
-               encrypted-media;
-               gyroscope;
-               picture-in-picture;
-               web-share;
-             "
-             referrerpolicy="strict-origin-when-cross-origin"
-             allowfullscreen
-           ></iframe>
-           } @else {
-             <button type="button" class="video-cover" aria-label="Відтворити на YouTube. Технічний аналіз із нуля. Рівні, патерни й хибний пробій"
-               (click)="activeVideo = 'hch9D_3hVrg'">
-               <img src="/assets/images/course/video-hch9D_3hVrg-uk.webp" alt="" loading="lazy" />
-               <span class="video-play-icon" aria-hidden="true"></span>
-             </button>
-           }
-         </div>
-         <div class="video-meta">
-           <h3><a href="https://youtu.be/hch9D_3hVrg" target="_blank" rel="noopener">Технічний аналіз із нуля</a></h3>
-         </div>
-       </article>
-     </div>
-     <div class="youtube-channel-cta">
-
-        <a  class="btn btn-outline"
-         href="https://www.youtube.com/@ArapovTrade"
-         target="_blank"
-         rel="noopener"
-         >Канал Arapov Trade на YouTube →</a
-       >
-     </div>
-   </div>
- </section>
-
- <section class="approach" id="join" aria-labelledby="course-plans-title">
-   <div class="wrap">
-     <div class="section-head">
-       <h2 id="course-plans-title">Порівняйте <span>формати навчання</span></h2>
-     </div>
-     <div class="pricing-grid">
-       <div class="price-card">
-         <div class="price-head">
-           <h3>Курс у записі</h3>
-
-           <div class="price">$200</div>
-         </div>
-         <div class="price-body">
-           <div class="feature-row">
-             <span class="check">✓</span>
-             <div>
-               <strong>7 відеоуроків</strong
-               ><span>Українською, англійською або російською</span>
-             </div>
-           </div>
-           <div class="feature-row">
-             <span class="check">✓</span>
-             <div>
-               <strong>Посібник із 32 розділів</strong
-               ><span>Графіки, завдання й посилання на потрібні фрагменти уроків</span>
-             </div>
-           </div>
-           <div class="feature-row">
-             <span class="check">✓</span>
-             <div>
-               <strong>7 етапів із самоперевіркою</strong>
-               <span>Контрольні завдання зі зразками й критеріями перевірки</span>
-             </div>
-           </div>
-
-            <a href="https://secure.wayforpay.com/button/be00ba53df6f5"
-             class="btn btn-primary pulse-button"
-             >Обрати курс у записі</a
-           >
-         </div>
-       </div>
-       <div class="price-card">
-         <div class="price-head">
-           <h3>Групове навчання</h3>
-           <div class="price">$750</div>
-         </div>
-         <div class="price-body">
-           <div class="feature-row">
-             <span class="check">✓</span>
-             <div>
-               <strong>10 занять у Zoom, до 6 учасників</strong
-               ><span>5 теоретичних і 5 практичних</span>
-             </div>
-           </div>
-           <div class="feature-row">
-             <span class="check">✓</span>
-             <div>
-               <strong>Перевірка домашніх завдань</strong>
-               <span>Наставник надає зворотний зв’язок щодо вашої роботи</span>
-             </div>
-           </div>
-           <div class="feature-row">
-             <span class="check">✓</span>
-             <div>
-               <strong>Чат з учасниками й наставником</strong>
-               <span>Закритий чат для запитань щодо уроків і завдань</span>
-             </div>
-           </div>
-
-            <a  href="https://secure.wayforpay.com/button/b6c196ab80aaa"
-             class="btn btn-primary pulse-button"
-             >Обрати груповий формат</a
-           >
-         </div>
-       </div>
-
-
-       <div class="price-card featured">
-         <div class="price-head">
-           <h3>Індивідуальне навчання</h3>
-           <div class="price">$1500</div>
-         </div>
-         <div class="price-body">
-           <div class="feature-row">
-             <span class="check">✓</span>
-             <div>
-               <strong>Усе, що входить до групового формату</strong>
-               <span>Заняття в Zoom, перевірка завдань і закритий чат</span>
-             </div>
-           </div>
-           <div class="feature-row plus">
-             <span class="check">+</span>
-             <div>
-               <strong>Особисті розбори угод з Ігорем</strong>
-               <span>Обговорюйте свої рішення й ставте запитання безпосередньо Ігорю</span>
-             </div>
-           </div>
-           <div class="feature-row plus">
-             <span class="check">+</span>
-             <div>
-               <strong>Рік супроводу після курсу</strong>
-               <span>Ігор залишається на зв’язку й допомагає адаптуватися до змін на ринку</span>
-             </div>
-           </div>
-
-            <a  href="https://secure.wayforpay.com/button/bcd6a985d0c30"
-             class="btn btn-primary pulse-button"
-             >Обрати індивідуальний формат</a
-           >
-         </div>
-       </div>
-     </div>
-   </div>
- </section>
-
-
- <section id="author" aria-labelledby="course-author-title">
-   <div class="wrap author-grid author">
-     <div class="image-wrapper">
-       <div class="author-photo">
-         <img
-           src="/assets/images/fajl-38.jpg"
-           srcset="
-             /assets/images/fajl-38-200x300.jpg   200w,
-             /assets/images/fajl-38-681x1024.jpg  681w,
-             /assets/images/fajl-38-768x1154.jpg  768w,
-             /assets/images/fajl-38.jpg          1000w
-           "
-           sizes="(max-width: 1000px) 100vw, 1000px"
-           loading="eager"
-           alt="Ігор Арапов"
-           style="width: 100%; height: 100%; object-fit: cover; object-position: center top"
-         />
-       </div>
-     </div>
-
-
-     <div class="author-profile">
-       <div class="author-intro">
-         <div class="eyebrow">Про наставника й автора курсу</div>
-         <h2 id="course-author-title">Ігор <span class="black">Арапов</span></h2>
-
-<p>
-  Ігор Арапов - фахівець у галузі фінансових ринків, практикуючий трейдер з 2013 року та
-  незалежний дослідник психології інвестиційних рішень і поведінкових фінансів.
-</p>
-       </div>
-
-<details class="author-credentials">
-  <summary>Освіта, книжки й дослідження</summary>
-<p>
-  Пройшов професійну підготовку в Українському інституті розвитку фондового ринку за
-  програмою з регулювання ринків капіталу та управління активами інституційних інвесторів.
-  Програма охоплює ключові теми таксономії кваліфікаційних іспитів НКЦПФР для фахівців
-  компаній з управління активами (КУА).
-  <a
-    href="https://www.instagram.com/p/DdLxP1MjEfO/"
-    target="_blank"
-    rel="noopener"
-  >Свідоцтво ОЗ № 2026-018-УА</a>,
-
-
-
-
-  <a
-    href="https://www.instagram.com/p/DdcLV5IjIAy/"
-    target="_blank"
-    rel="noopener"
-  >Свідоцтво № 193/УА-3</a>,
-
-  <a
-    href="https://www.instagram.com/p/DduVT5jDKhM"
-    target="_blank"
-    rel="noopener"
-  >Свідоцтво СВК № 2026-030-Р/УА</a>,
-
-  <a
-    href="https://www.instagram.com/p/Dd6WDiLDIoa/"
-    target="_blank"
-    rel="noopener"
-  >Свідоцтво № 190/УА-4</a>.
-</p>
-
-<p>
-  Автор серії книг «<a
-    href="https://arapovtrade.com/uk/books"
-    target="_blank"
-    rel="noopener"
-  >Основи трейдингу</a>» (трьома мовами) з міжнародними ISBN (
-  <a
-    href="https://bookwire.bowker.com/books/author/Igor-Arapov/Books-By?authorId=40225801"
-    target="_blank"
-    rel="noopener"
-  >Bowker USA</a>), дослідження «<a
-    href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6254718"
-    target="_blank"
-    rel="noopener"
-  >From Tilt to System</a>» на SSRN та рецензованої
-  <a
-    href="https://doi.org/10.32702/2306-6814.2026.4.96"
-    target="_blank"
-    rel="noopener"
-  >статті</a>
-  у журналі категорії «Б» МОН України «Інвестиції: практика та досвід» (№4, 2026).
-  Запрошений лектор
-  <a
-    href="https://nuft.edu.ua/news/podiyi/pppro-trejding-i-birzhovu-diyalnist-%E2%80%93-zdobuvacham-osvitnoyi-programi"
-    target="_blank"
-    rel="noopener"
-  >НУХТ</a>
-  (Київ, 2026). Публікується на
-  <a
-    href="https://www.tradingview.com/u/Igor_Arapov/"
-    target="_blank"
-    rel="noopener"
-  >TradingView</a>
-  з 2021 року.
-</p>
-</details>
-
-<div class="author-practice">
-<p>
-  Торгівля за системою ведеться вручну, забезпечуючи гнучкість і постійний людський
-  контроль.
-</p>
-
-
-
-       <div class="stats-row">
-         <div class="stat">
-           <div class="icon-boxx">
-             <span>
-               <svg
-                 aria-hidden="true"
-                 class="e-font-icon-svg e-fas-check-square"
-                 viewBox="0 0 448 512"
-                 xmlns="http://www.w3.org/2000/svg"
-               >
-                 <path
-                   d="M400 480H48c-26.51 0-48-21.49-48-48V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48zm-204.686-98.059l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.248-16.379-6.249-22.628 0L184 302.745l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.25 16.379 6.25 22.628.001z"
-                 ></path>
-               </svg>
-             </span>
-           </div>
-           <div class="stat-text"><strong>9 книг</strong><span>З міжнародним ISBN</span></div>
-         </div>
-         <div class="stat">
-           <div class="icon-boxx">
-             <span>
-               <svg
-                 aria-hidden="true"
-                 class="e-font-icon-svg e-fas-check-square"
-                 viewBox="0 0 448 512"
-                 xmlns="http://www.w3.org/2000/svg"
-               >
-                 <path
-                   d="M400 480H48c-26.51 0-48-21.49-48-48V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48zm-204.686-98.059l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.248-16.379-6.249-22.628 0L184 302.745l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.25 16.379 6.25 22.628.001z"
-                 ></path>
-               </svg>
-             </span>
-           </div>
-           <div class="stat-text">
-             <strong>з 2021 р.</strong><span>Аналітика на TradingView</span>
-           </div>
-         </div>
-         <div class="stat">
-           <div class="icon-boxx">
-             <span>
-               <svg
-                 aria-hidden="true"
-                 class="e-font-icon-svg e-fas-check-square"
-                 viewBox="0 0 448 512"
-                 xmlns="http://www.w3.org/2000/svg"
-               >
-                 <path
-                   d="M400 480H48c-26.51 0-48-21.49-48-48V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48zm-204.686-98.059l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.248-16.379-6.249-22.628 0L184 302.745l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.25 16.379 6.25 22.628.001z"
-                 ></path>
-               </svg>
-             </span>
-           </div>
-           <div class="stat-text"><strong>з 2013 р.</strong><span>У трейдингу</span></div>
-         </div>
-       </div>
-       </div>
-     </div>
-   </div>
- </section>
-
-
- <section id="faq" class="faq" aria-labelledby="course-faq-title">
-   <div class="wrap">
-     <div class="section-head">
-       <h2 id="course-faq-title">Відповіді на <span class="accent-teal">ваші запитання</span></h2>
-     </div>
-
-     <div class="faq-list">
-       @for (item of faqItems; track $index; let i = $index) {
-         <div class="faq-item" [class.active]="activeFaqIndex === i">
-           <button class="faq-q" type="button" (click)="toggleFaq(i)"
-             [attr.aria-expanded]="activeFaqIndex === i" [attr.aria-controls]="'course-faq-' + i">
-             <span>{{ item.question }}</span>
-             <span class="chev" aria-hidden="true"></span>
-           </button>
-
-           <div class="faq-a" [id]="'course-faq-' + i" [hidden]="activeFaqIndex !== i">
-             <p>{{ item.answer }}</p>
-           </div>
-         </div>
-       }
-     </div>
-
-     <div class="cta-outer">
-       <div class="cta">
-         <h2>Залишилися запитання про курс?</h2>
-         <p>Уточніть мову й розклад занять, наповнення курсу або порядок отримання доступу.</p>
-         <a href="https://t.me/ArapovTrader" target="_blank" rel="noopener" class="btn btn-primary">
-           Написати в Telegram
-         </a>
-       </div>
-     </div>
-   </div>
- </section>
-
- <footer>
-   <div class="wrap">
-     <div class="footer-grid">
-       <div>
-         <div class="footer-logo">
-           <img
-             src="/assets/images/ui-kit-arapov-trade-1-1.png"
-             srcset="
-               /assets/images/ui-kit-arapov-trade-1-1-300x129.png 300w,
-               /assets/images/ui-kit-arapov-trade-1-1-768x329.png 768w,
-               /assets/images/ui-kit-arapov-trade-1-1.png         782w
-             "
-             sizes="(max-width: 782px) 100vw, 782px"
-             width="782"
-             height="335"
-             loading="lazy"
-             decoding="async"
-             alt="ARAPOV EDUCATION"
-             style="
-               width: 100%;
-               height: auto;
-               max-width: 240px;
-               object-fit: contain;
-               object-position: left center;
-             "
-           />
-         </div>
-         <p>
-           Ігор Арапов - незалежний дослідник у сфері психології інвестиційних рішень та
-           поведінкових фінансів, практикуючий трейдер з 2013 року, автор 9 книг з трейдингу з
-           ISBN (Bowker USA).
-         </p>
-       </div>
-       <div class="footer-col">
-         <h4>Посилання</h4>
-         <ul>
-           <li>
-
-             <a  href="/public-agreement-ua"
-               (click)="$event.preventDefault(); navigateTo('public-agreement-ua')"
-               >Договір публічної оферти</a
-             >
-           </li>
-           <li>
-
-              <a href="/privacy-policy-ua"
-               (click)="$event.preventDefault(); navigateTo('privacy-policy-ua')"
-               >Політика конфіденційності</a
-             >
-           </li>
-           <li>
-
-              <a href="/disclaimer-ua"
-               (click)="$event.preventDefault(); navigateTo('disclaimer-ua')"
-               >Відмова від відповідальності</a
-             >
-           </li>
-         </ul>
-       </div>
-       <div class="footer-col">
-         <h4>Наші проєкти</h4>
-         <ul>
-           <li>
-             <a href="https://arapovtrade.com/uk/freestudying">Безкоштовне навчання трейдингу</a>
-           </li>
-           <li><a href="https://arapovtrade.com/uk/studying">Професійні курси</a></li>
-         </ul>
-       </div>
-       <div class="footer-col">
-         <h4>Контакти</h4>
-         <ul>
-           <li>
-             <a href="mailto:arapov.trade@gmail.com" class="mail-link" aria-label="Email">
-               <svg aria-hidden="true" viewBox="0 0 512 512" width="16" height="16" fill="#55C2C3">
-                 <path
-                   d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.5 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74 131.6-96.1 154-113.5zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"
-                 />
-               </svg>
-               <span>arapov.trade@gmail.com</span>
-             </a>
-           </li>
-         </ul>
-         <p>
-           Навчання має освітній характер і не є інвестиційною рекомендацією чи гарантією фінансового результату.
-
-         </p>
-         <div class="socials">
-
-           <a  href="https://www.youtube.com/@ArapovTrade"
-             aria-label="Youtube"
-             target="_blank"
-             rel="noopener"
-           >
-             <svg
-               aria-hidden="true"
-               class="e-font-icon-svg e-fab-youtube"
-               viewBox="0 0 576 512"
-               xmlns="http://www.w3.org/2000/svg"
-             >
-               <path
-                 d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"
-               ></path>
-             </svg>
-           </a>
-
-
-
-            <a href="https://telegram.me/ArapovTrader"
-             aria-label="Telegram"
-             target="_blank"
-             rel="noopener"
-           >
-             <svg
-               aria-hidden="true"
-               class="e-font-icon-svg e-fab-telegram-plane"
-               viewBox="0 0 448 512"
-               xmlns="http://www.w3.org/2000/svg"
-             >
-               <path
-                 d="M446.7 98.6l-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9 190.9-172.5c8.3-7.4-1.8-11.5-12.9-4.1L117.8 284 16.2 252.2c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 66.4c18.4-6.9 34.5 4.1 28.5 32.2z"
-               ></path>
-             </svg>
-           </a>
-
-
-
-           <a  href="https://wa.me/380506308200"
-             aria-label="WhatsApp"
-             target="_blank"
-             rel="noopener"
-           >
-             <svg
-               aria-hidden="true"
-               viewBox="0 0 24 24"
-               width="20"
-               height="20"
-               xmlns="http://www.w3.org/2000/svg"
-             >
-               <circle cx="12" cy="12" r="12" />
-
-
-               <path
-                 fill="#ffffff"
-                 d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
-               />
-             </svg>
-           </a>
-
-
-
-            <a href="https://www.linkedin.com/in/arapovtrade"
-             aria-label="LinkedIn"
-             target="_blank"
-             rel="noopener"
-           >
-             <svg
-               aria-hidden="true"
-               class="e-font-icon-svg e-fab-linkedin-in"
-               viewBox="0 0 448 512"
-               xmlns="http://www.w3.org/2000/svg"
-             >
-               <path
-                 d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"
-               ></path>
-             </svg>
-           </a>
-
-
-
-            <a href="https://www.facebook.com/ArapovTrade/"
-             aria-label="Facebook"
-             target="_blank"
-             rel="noopener"
-           >
-             <svg
-               aria-hidden="true"
-               class="e-font-icon-svg e-fab-facebook-f"
-               viewBox="0 0 320 512"
-               xmlns="http://www.w3.org/2000/svg"
-             >
-               <path
-                 d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"
-               />
-             </svg>
-           </a>
-         </div>
-       </div>
-     </div>
-     <div class="footer-bottom">
-       © 2021-2026 arapov.education. Усі права захищені. ФОП Арапов І. В. ІПН 3314507171
-     </div>
-   </div>
- </footer>
+  <div class="header">
+    <div class="wrap nav">
+      <div class="logo">
+        <img
+          src="/assets/images/ui-kit-arapov-trade-2.png"
+          srcset="
+            /assets/images/ui-kit-arapov-trade-2-300x138.png 300w,
+            /assets/images/ui-kit-arapov-trade-2-768x353.png 768w,
+            /assets/images/ui-kit-arapov-trade-2.png         782w
+          "
+          sizes="174px"
+          width="174"
+          height="80"
+          alt="Курс із трейдингу з наставником"
+          fetchpriority="high"
+          loading="lazy"
+        />
+      </div>
+
+      <nav id="course-navigation" class="nav-links" [class.open]="isMenuOpen">
+        <a href="/course-ua#about" (click)="scrollTo($event, 'about')">Приклад</a>
+        <a href="/course-ua#program" (click)="scrollTo($event, 'program')">Програма</a>
+        <a href="/course-ua#join" (click)="scrollTo($event, 'join')">Тарифи</a>
+        <a href="/course-ua#author" (click)="scrollTo($event, 'author')">Про автора</a>
+      </nav>
+      <div class="nav-right">
+        <app-language-switcher />
+
+        <button
+          id="burgerBtn"
+          type="button"
+          aria-label="Меню"
+          aria-controls="course-navigation"
+          [attr.aria-expanded]="isMenuOpen"
+          class="burger"
+          (click)="toggleMenu()"
+          [class.open]="isMenuOpen"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Курс Ігоря Арапова зі структури ціни й обсягу</div>
+        <h1>
+          <span>Швидкий старт</span>&ngsp;
+          <span>у трейдингу</span>
+        </h1>
+        <p>
+          Навчіться визначати тренд, діапазон і ключові рівні на графіку. Зіставляйте рух ціни з
+          обсягом, щоб зрозуміти, де шукати вхід, де поставити стоп і коли пропустити угоду.
+        </p>
+        <p>
+          Навчайтеся самостійно у власному темпі, у мінігрупі з перевіркою завдань або
+          індивідуально.
+        </p>
+        <div class="hero-cta">
+          <a href="/course-ua#join" (click)="scrollTo($event, 'join')" class="btn btn-primary"
+            >Порівняти формати</a
+          >
+          <a href="/course-ua#program" (click)="scrollTo($event, 'program')" class="btn btn-outline"
+            >Переглянути програму</a
+          >
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="course-portrait">
+          <img
+            src="/assets/images/course/igor-at-laptop-retouched.jpg"
+            width="1536"
+            height="1022"
+            alt="Ігор Арапов за ноутбуком"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="course-workshop" aria-labelledby="course-workshop-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Завдання з графіком</div>
+        <h2 id="course-workshop-title">
+          Ціна пробила рівень. <span class="accent-teal">Що далі?</span>
+        </h2>
+        <p class="lead">
+          Ліворуч ціна пробиває рівень угору, праворуч - униз. В обох випадках вона повертається до
+          тієї самої зони.
+        </p>
+      </div>
+      <div class="workshop-grid">
+        <figure id="course-example" class="course-example">
+          <img
+            src="/assets/images/course/breakout-retest-uk-pair.webp"
+            width="2400"
+            height="1200"
+            alt="Ліворуч пробій угору й повернення до підтримки. Праворуч пробій униз і повернення до опору."
+            loading="lazy"
+          />
+          <figcaption>
+            Та сама зона може стати підтримкою після пробою вгору й опором після пробою вниз.
+          </figcaption>
+        </figure>
+
+        <div class="workshop-question">
+          <h3 id="workshop-question-title">Що перевірите спочатку?</h3>
+          <div class="workshop-options" role="group" aria-labelledby="workshop-question-title">
+            <button
+              type="button"
+              [attr.aria-pressed]="chartChoice === 'breakout'"
+              (click)="chartChoice = 'breakout'"
+            >
+              Сам пробій
+            </button>
+            <button
+              type="button"
+              [attr.aria-pressed]="chartChoice === 'retest'"
+              (click)="chartChoice = 'retest'"
+            >
+              Повернення до рівня
+            </button>
+          </div>
+          <div class="workshop-result" aria-live="polite" aria-atomic="true">
+            @switch (chartChoice) {
+              @case ('breakout') {
+                <p>
+                  <strong>Пробій показує, що ціна вийшла із зони.</strong> Перевірте, чи вона
+                  втрималася за її межами. Якщо ціна одразу повернулася до діапазону, підстав для
+                  входу на пробої менше.
+                </p>
+              }
+              @case ('retest') {
+                <p>
+                  <strong>Коли ціна повертається, подивіться на її реакцію біля зони.</strong>
+                  Утримання рівня й повернення до діапазону - різні сценарії. Порівняйте обсяг на
+                  пробої й під час повернення.
+                </p>
+              }
+              @default {
+                <p>Оберіть, із чого почнете розбір, і подивіться, що цей крок допомагає оцінити.</p>
+              }
+            }
+          </div>
+          <a class="workshop-link" href="/course-ua#program" (click)="scrollTo($event, 'program')">
+            Де це в програмі <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" class="program" aria-labelledby="course-curriculum-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="course-curriculum-title">Програма курсу в записі</h2>
+        <p class="lead">
+          6 ключових тем у 7 відеоуроках. Від роботи біржі до розбору входів і виходів на графіку.
+        </p>
+      </div>
+      <div class="curriculum-layout">
+        <ol class="curriculum-list" role="list">
+          @for (lesson of recordedLessons; track lesson.title) {
+            <li>
+              <details class="curriculum-lesson" name="recorded-course-lessons">
+                <summary>
+                  <span class="lesson-number" aria-hidden="true">{{ lesson.number }}</span>
+                  <span>{{ lesson.title }}</span>
+                  <span class="lesson-toggle" aria-hidden="true"></span>
+                </summary>
+                <p>{{ lesson.description }}</p>
+              </details>
+            </li>
+          }
+        </ol>
+        <aside class="course-kit" aria-labelledby="course-kit-title">
+          <img
+            class="course-kit-art"
+            src="/assets/images/course/course-guide-art.webp"
+            width="2048"
+            height="768"
+            alt=""
+            loading="lazy"
+          />
+          <div class="course-kit-content">
+            <h3 id="course-kit-title">Посібник із розборами графіків</h3>
+            <p>
+              У посібнику є розмічені графіки, завдання й відповіді для самоперевірки. Посилання
+              ведуть одразу до потрібних фрагментів уроків.
+            </p>
+            <dl>
+              <div>
+                <dt>розділи</dt>
+                <dd>32</dd>
+              </div>
+              <div>
+                <dt>посилання на фрагменти уроків</dt>
+                <dd>34</dd>
+              </div>
+              <div>
+                <dt>етапів із самоперевіркою</dt>
+                <dd>7</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="youtube" class="youtube-section">
+    <div class="wrap">
+      <div class="section-head youtube-head">
+        <h2>Відкриті відео Ігоря Арапова</h2>
+      </div>
+
+      <div class="youtube-grid">
+        <article class="video-card">
+          <div class="video-thumb">
+            @if (activeVideo === 'tmiHem6NOZs') {
+              <iframe
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/tmiHem6NOZs?autoplay=1&si=qutp77YHhyLwOpZp"
+                title="Як провести першу угоду на навчальному рахунку"
+                loading="lazy"
+                frameborder="0"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                  web-share;
+                "
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            } @else {
+              <button
+                type="button"
+                class="video-cover"
+                aria-label="Відтворити на YouTube. Як провести першу угоду на навчальному рахунку"
+                (click)="activeVideo = 'tmiHem6NOZs'"
+              >
+                <img
+                  src="/assets/images/course/video-tmiHem6NOZs-uk-v2.webp"
+                  alt=""
+                  loading="lazy"
+                />
+                <span class="video-play-icon" aria-hidden="true"></span>
+              </button>
+            }
+          </div>
+          <div class="video-meta">
+            <h3>
+              <a href="https://youtu.be/tmiHem6NOZs" target="_blank" rel="noopener"
+                >Перша угода на навчальному рахунку</a
+              >
+            </h3>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-thumb video-thumb--1">
+            @if (activeVideo === 'fcRKxFr-EW4') {
+              <iframe
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/fcRKxFr-EW4?autoplay=1&si=G8_BaHgjkv7nou__"
+                title="Як учень почав вивчати трейдинг у 73 роки"
+                loading="lazy"
+                frameborder="0"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                  web-share;
+                "
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            } @else {
+              <button
+                type="button"
+                class="video-cover video-cover--center-play"
+                aria-label="Відтворити на YouTube. Як учень почав вивчати трейдинг у 73 роки"
+                (click)="activeVideo = 'fcRKxFr-EW4'"
+              >
+                <img src="/assets/images/course/video-fcRKxFr-EW4-uk.webp" alt="" loading="lazy" />
+                <span class="video-play-icon" aria-hidden="true"></span>
+              </button>
+            }
+          </div>
+
+          <div class="video-meta">
+            <h3>
+              <a href="https://youtu.be/fcRKxFr-EW4" target="_blank" rel="noopener"
+                >Трейдинг у 73 роки. Історія учня</a
+              >
+            </h3>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-thumb video-thumb--3">
+            @if (activeVideo === 'ZKM7erNi_xA') {
+              <iframe
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/ZKM7erNi_xA?autoplay=1&si=hdHfkCk3yP0LJNqe"
+                title="Як працює біржа. Заявки, ф’ючерси, короткі позиції й торгові сесії"
+                loading="lazy"
+                frameborder="0"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                  web-share;
+                "
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            } @else {
+              <button
+                type="button"
+                class="video-cover"
+                aria-label="Відтворити на YouTube. Як працює біржа. Заявки, ф’ючерси, короткі позиції й торгові сесії"
+                (click)="activeVideo = 'ZKM7erNi_xA'"
+              >
+                <img src="/assets/images/course/video-ZKM7erNi_xA-uk.webp" alt="" loading="lazy" />
+                <span class="video-play-icon" aria-hidden="true"></span>
+              </button>
+            }
+          </div>
+          <div class="video-meta">
+            <h3>
+              <a href="https://youtu.be/ZKM7erNi_xA" target="_blank" rel="noopener"
+                >Як працює біржа</a
+              >
+            </h3>
+          </div>
+        </article>
+
+        <article class="video-card">
+          <div class="video-thumb video-thumb--4">
+            @if (activeVideo === 'hch9D_3hVrg') {
+              <iframe
+                width="560"
+                height="315"
+                src="https://www.youtube.com/embed/hch9D_3hVrg?autoplay=1&si=VZHw41EvDH21hMIX"
+                title="Технічний аналіз із нуля. Рівні, патерни й хибний пробій"
+                loading="lazy"
+                frameborder="0"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                  web-share;
+                "
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            } @else {
+              <button
+                type="button"
+                class="video-cover"
+                aria-label="Відтворити на YouTube. Технічний аналіз із нуля. Рівні, патерни й хибний пробій"
+                (click)="activeVideo = 'hch9D_3hVrg'"
+              >
+                <img src="/assets/images/course/video-hch9D_3hVrg-uk.webp" alt="" loading="lazy" />
+                <span class="video-play-icon" aria-hidden="true"></span>
+              </button>
+            }
+          </div>
+          <div class="video-meta">
+            <h3>
+              <a href="https://youtu.be/hch9D_3hVrg" target="_blank" rel="noopener"
+                >Технічний аналіз із нуля</a
+              >
+            </h3>
+          </div>
+        </article>
+      </div>
+      <div class="youtube-channel-cta">
+        <a
+          class="btn btn-outline"
+          href="https://www.youtube.com/@ArapovTrade"
+          target="_blank"
+          rel="noopener"
+          >Канал Arapov Trade на YouTube →</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="approach" id="join" aria-labelledby="course-plans-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="course-plans-title">Порівняйте <span>формати навчання</span></h2>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-head">
+            <h3>Курс у записі</h3>
+
+            <div class="price">$200</div>
+          </div>
+          <div class="price-body">
+            <div class="feature-row">
+              <span class="check">✓</span>
+              <div>
+                <strong>7 відеоуроків</strong><span>Українською, англійською або російською</span>
+              </div>
+            </div>
+            <div class="feature-row">
+              <span class="check">✓</span>
+              <div>
+                <strong>Посібник із 32 розділів</strong
+                ><span>Графіки, завдання й посилання на потрібні фрагменти уроків</span>
+              </div>
+            </div>
+            <div class="feature-row">
+              <span class="check">✓</span>
+              <div>
+                <strong>7 етапів із самоперевіркою</strong>
+                <span>Контрольні завдання зі зразками й критеріями перевірки</span>
+              </div>
+            </div>
+
+            <a
+              href="https://secure.wayforpay.com/button/be00ba53df6f5"
+              class="btn btn-primary pulse-button"
+              >Обрати курс у записі</a
+            >
+          </div>
+        </div>
+        <div class="price-card">
+          <div class="price-head">
+            <h3>Групове навчання</h3>
+            <div class="price">$750</div>
+          </div>
+          <div class="price-body">
+            <div class="feature-row">
+              <span class="check">✓</span>
+              <div>
+                <strong>10 занять у Zoom, до 6 учасників</strong
+                ><span>5 теоретичних і 5 практичних</span>
+              </div>
+            </div>
+            <div class="feature-row">
+              <span class="check">✓</span>
+              <div>
+                <strong>Перевірка домашніх завдань</strong>
+                <span>Наставник надає зворотний зв’язок щодо вашої роботи</span>
+              </div>
+            </div>
+            <div class="feature-row">
+              <span class="check">✓</span>
+              <div>
+                <strong>Чат з учасниками й наставником</strong>
+                <span>Закритий чат для запитань щодо уроків і завдань</span>
+              </div>
+            </div>
+
+            <a
+              href="https://secure.wayforpay.com/button/b0e993388b5c6"
+              class="btn btn-primary pulse-button"
+              >Обрати груповий формат</a
+            >
+          </div>
+        </div>
+
+        <div class="price-card featured">
+          <div class="price-head">
+            <h3>Індивідуальне навчання</h3>
+            <div class="price">$1500</div>
+          </div>
+          <div class="price-body">
+            <div class="feature-row">
+              <span class="check">✓</span>
+              <div>
+                <strong>Усе, що входить до групового формату</strong>
+                <span>Заняття в Zoom, перевірка завдань і закритий чат</span>
+              </div>
+            </div>
+            <div class="feature-row plus">
+              <span class="check">+</span>
+              <div>
+                <strong>Особисті розбори угод з Ігорем</strong>
+                <span>Обговорюйте свої рішення й ставте запитання безпосередньо Ігорю</span>
+              </div>
+            </div>
+            <div class="feature-row plus">
+              <span class="check">+</span>
+              <div>
+                <strong>Рік супроводу після курсу</strong>
+                <span>Ігор залишається на зв’язку й допомагає адаптуватися до змін на ринку</span>
+              </div>
+            </div>
+
+            <a
+              href="https://secure.wayforpay.com/button/b646dd2ebdd6b"
+              class="btn btn-primary pulse-button"
+              >Обрати індивідуальний формат</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="author" aria-labelledby="course-author-title">
+    <div class="wrap author-grid author">
+      <div class="image-wrapper">
+        <div class="author-photo">
+          <img
+            src="/assets/images/fajl-38.jpg"
+            srcset="
+              /assets/images/fajl-38-200x300.jpg   200w,
+              /assets/images/fajl-38-681x1024.jpg  681w,
+              /assets/images/fajl-38-768x1154.jpg  768w,
+              /assets/images/fajl-38.jpg          1000w
+            "
+            sizes="(max-width: 1000px) 100vw, 1000px"
+            loading="eager"
+            alt="Ігор Арапов"
+            style="width: 100%; height: 100%; object-fit: cover; object-position: center top"
+          />
+        </div>
+      </div>
+
+      <div class="author-profile">
+        <div class="author-intro">
+          <div class="eyebrow">Про наставника й автора курсу</div>
+          <h2 id="course-author-title">Ігор <span class="black">Арапов</span></h2>
+
+          <p>
+            Ігор Арапов - фахівець у галузі фінансових ринків, практикуючий трейдер з 2013 року та
+            незалежний дослідник психології інвестиційних рішень і поведінкових фінансів.
+          </p>
+        </div>
+
+        <details class="author-credentials">
+          <summary>Освіта, книжки й дослідження</summary>
+          <p>
+            Пройшов професійну підготовку в Українському інституті розвитку фондового ринку за
+            програмою з регулювання ринків капіталу та управління активами інституційних інвесторів.
+            Програма охоплює ключові теми таксономії кваліфікаційних іспитів НКЦПФР для фахівців
+            компаній з управління активами (КУА).
+            <a href="https://www.instagram.com/p/DdLxP1MjEfO/" target="_blank" rel="noopener"
+              >Свідоцтво ОЗ № 2026-018-УА</a
+            >,
+
+            <a href="https://www.instagram.com/p/DdcLV5IjIAy/" target="_blank" rel="noopener"
+              >Свідоцтво № 193/УА-3</a
+            >,
+
+            <a href="https://www.instagram.com/p/DduVT5jDKhM" target="_blank" rel="noopener"
+              >Свідоцтво СВК № 2026-030-Р/УА</a
+            >,
+
+            <a href="https://www.instagram.com/p/Dd6WDiLDIoa/" target="_blank" rel="noopener"
+              >Свідоцтво № 190/УА-4</a
+            >.
+          </p>
+
+          <p>
+            Автор серії книг «<a
+              href="https://arapovtrade.com/uk/books"
+              target="_blank"
+              rel="noopener"
+              >Основи трейдингу</a
+            >» (трьома мовами) з міжнародними ISBN (
+            <a
+              href="https://bookwire.bowker.com/books/author/Igor-Arapov/Books-By?authorId=40225801"
+              target="_blank"
+              rel="noopener"
+              >Bowker USA</a
+            >), дослідження «<a
+              href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6254718"
+              target="_blank"
+              rel="noopener"
+              >From Tilt to System</a
+            >» на SSRN та рецензованої
+            <a href="https://doi.org/10.32702/2306-6814.2026.4.96" target="_blank" rel="noopener"
+              >статті</a
+            >
+            у журналі категорії «Б» МОН України «Інвестиції: практика та досвід» (№4, 2026).
+            Запрошений лектор
+            <a
+              href="https://nuft.edu.ua/news/podiyi/pppro-trejding-i-birzhovu-diyalnist-%E2%80%93-zdobuvacham-osvitnoyi-programi"
+              target="_blank"
+              rel="noopener"
+              >НУХТ</a
+            >
+            (Київ, 2026). Публікується на
+            <a href="https://www.tradingview.com/u/Igor_Arapov/" target="_blank" rel="noopener"
+              >TradingView</a
+            >
+            з 2021 року.
+          </p>
+        </details>
+
+        <div class="author-practice">
+          <p>
+            Торгівля за системою ведеться вручну, забезпечуючи гнучкість і постійний людський
+            контроль.
+          </p>
+
+          <div class="stats-row">
+            <div class="stat">
+              <div class="icon-boxx">
+                <span>
+                  <svg
+                    aria-hidden="true"
+                    class="e-font-icon-svg e-fas-check-square"
+                    viewBox="0 0 448 512"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M400 480H48c-26.51 0-48-21.49-48-48V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48zm-204.686-98.059l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.248-16.379-6.249-22.628 0L184 302.745l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.25 16.379 6.25 22.628.001z"
+                    ></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-text"><strong>9 книг</strong><span>З міжнародним ISBN</span></div>
+            </div>
+            <div class="stat">
+              <div class="icon-boxx">
+                <span>
+                  <svg
+                    aria-hidden="true"
+                    class="e-font-icon-svg e-fas-check-square"
+                    viewBox="0 0 448 512"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M400 480H48c-26.51 0-48-21.49-48-48V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48zm-204.686-98.059l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.248-16.379-6.249-22.628 0L184 302.745l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.25 16.379 6.25 22.628.001z"
+                    ></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-text">
+                <strong>з 2021 р.</strong><span>Аналітика на TradingView</span>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="icon-boxx">
+                <span>
+                  <svg
+                    aria-hidden="true"
+                    class="e-font-icon-svg e-fas-check-square"
+                    viewBox="0 0 448 512"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M400 480H48c-26.51 0-48-21.49-48-48V80c0-26.51 21.49-48 48-48h352c26.51 0 48 21.49 48 48v352c0 26.51-21.49 48-48 48zm-204.686-98.059l184-184c6.248-6.248 6.248-16.379 0-22.627l-22.627-22.627c-6.248-6.248-16.379-6.249-22.628 0L184 302.745l-70.059-70.059c-6.248-6.248-16.379-6.248-22.628 0l-22.627 22.627c-6.248 6.248-6.248 16.379 0 22.627l104 104c6.249 6.25 16.379 6.25 22.628.001z"
+                    ></path>
+                  </svg>
+                </span>
+              </div>
+              <div class="stat-text"><strong>з 2013 р.</strong><span>У трейдингу</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="course-faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="course-faq-title">Відповіді на <span class="accent-teal">ваші запитання</span></h2>
+      </div>
+
+      <div class="faq-list">
+        @for (item of faqItems; track $index; let i = $index) {
+          <div class="faq-item" [class.active]="activeFaqIndex === i">
+            <button
+              class="faq-q"
+              type="button"
+              (click)="toggleFaq(i)"
+              [attr.aria-expanded]="activeFaqIndex === i"
+              [attr.aria-controls]="'course-faq-' + i"
+            >
+              <span>{{ item.question }}</span>
+              <span class="chev" aria-hidden="true"></span>
+            </button>
+
+            <div class="faq-a" [id]="'course-faq-' + i" [hidden]="activeFaqIndex !== i">
+              <p>{{ item.answer }}</p>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="cta-outer">
+        <div class="cta">
+          <h2>Залишилися запитання про курс?</h2>
+          <p>Уточніть мову й розклад занять, наповнення курсу або порядок отримання доступу.</p>
+          <a
+            href="https://t.me/ArapovTrader"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+          >
+            Написати в Telegram
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <img
+              src="/assets/images/ui-kit-arapov-trade-1-1.png"
+              srcset="
+                /assets/images/ui-kit-arapov-trade-1-1-300x129.png 300w,
+                /assets/images/ui-kit-arapov-trade-1-1-768x329.png 768w,
+                /assets/images/ui-kit-arapov-trade-1-1.png         782w
+              "
+              sizes="(max-width: 782px) 100vw, 782px"
+              width="782"
+              height="335"
+              loading="lazy"
+              decoding="async"
+              alt="ARAPOV EDUCATION"
+              style="
+                width: 100%;
+                height: auto;
+                max-width: 240px;
+                object-fit: contain;
+                object-position: left center;
+              "
+            />
+          </div>
+          <p>
+            Ігор Арапов - незалежний дослідник у сфері психології інвестиційних рішень та
+            поведінкових фінансів, практикуючий трейдер з 2013 року, автор 9 книг з трейдингу з ISBN
+            (Bowker USA).
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Посилання</h4>
+          <ul>
+            <li>
+              <a
+                href="/public-agreement-ua"
+                (click)="$event.preventDefault(); navigateTo('public-agreement-ua')"
+                >Договір публічної оферти</a
+              >
+            </li>
+            <li>
+              <a
+                href="/privacy-policy-ua"
+                (click)="$event.preventDefault(); navigateTo('privacy-policy-ua')"
+                >Політика конфіденційності</a
+              >
+            </li>
+            <li>
+              <a
+                href="/disclaimer-ua"
+                (click)="$event.preventDefault(); navigateTo('disclaimer-ua')"
+                >Відмова від відповідальності</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Наші проєкти</h4>
+          <ul>
+            <li>
+              <a href="https://arapovtrade.com/uk/freestudying">Безкоштовне навчання трейдингу</a>
+            </li>
+            <li><a href="https://arapovtrade.com/uk/studying">Професійні курси</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Контакти</h4>
+          <ul>
+            <li>
+              <a href="mailto:arapov.trade@gmail.com" class="mail-link" aria-label="Email">
+                <svg aria-hidden="true" viewBox="0 0 512 512" width="16" height="16" fill="#55C2C3">
+                  <path
+                    d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.5 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74 131.6-96.1 154-113.5zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"
+                  />
+                </svg>
+                <span>arapov.trade@gmail.com</span>
+              </a>
+            </li>
+          </ul>
+          <p>
+            Навчання має освітній характер і не є інвестиційною рекомендацією чи гарантією
+            фінансового результату.
+          </p>
+          <div class="socials">
+            <a
+              href="https://www.youtube.com/@ArapovTrade"
+              aria-label="Youtube"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                aria-hidden="true"
+                class="e-font-icon-svg e-fab-youtube"
+                viewBox="0 0 576 512"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"
+                ></path>
+              </svg>
+            </a>
+
+            <a
+              href="https://telegram.me/ArapovTrader"
+              aria-label="Telegram"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                aria-hidden="true"
+                class="e-font-icon-svg e-fab-telegram-plane"
+                viewBox="0 0 448 512"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M446.7 98.6l-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9 190.9-172.5c8.3-7.4-1.8-11.5-12.9-4.1L117.8 284 16.2 252.2c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 66.4c18.4-6.9 34.5 4.1 28.5 32.2z"
+                ></path>
+              </svg>
+            </a>
+
+            <a
+              href="https://wa.me/380506308200"
+              aria-label="WhatsApp"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg  class="whatsapp-black" 
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="12" cy="12" r="12" />
+
+                <path  
+                  fill="black"
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/arapovtrade"
+              aria-label="LinkedIn"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                aria-hidden="true"
+                class="e-font-icon-svg e-fab-linkedin-in"
+                viewBox="0 0 448 512"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"
+                ></path>
+              </svg>
+            </a>
+
+            <a
+              href="https://www.facebook.com/ArapovTrade/"
+              aria-label="Facebook"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                aria-hidden="true"
+                class="e-font-icon-svg e-fab-facebook-f"
+                viewBox="0 0 320 512"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2021-2026 arapov.education. Усі права захищені. ФОП Арапов І. В. ІПН 3314507171
+      </div>
+    </div>
+  </footer>
 </div>
 
-
 <app-chat-widget></app-chat-widget>
-
