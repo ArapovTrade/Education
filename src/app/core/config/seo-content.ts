@@ -16,9 +16,9 @@ const SITE_NAME = 'Arapov Education';
 // ---------- Курс (лендинг) ----------
 
 const courseRuMetadata = {
-  title: 'Курс трейдинга Игоря Арапова | Arapov Education',
+  title: 'Обучение трейдингу с нуля — курс Игоря Арапова',
   description:
-    'Разметка тренда и уровней, пробой и ретест по объёму, расчёт риска и сделка на демо. Курс в записи с 7 видео и PDF, занятия в группе и с наставником.',
+    'Курс трейдинга для начинающих. Узнайте, как работает биржа, научитесь читать график цены и попробуйте первую сделку на учебном счёте.',
 };
 
 const courseRu: SeoConfig = {
@@ -50,9 +50,9 @@ const courseRu: SeoConfig = {
 };
 
 const courseEnMetadata = {
-  title: 'Igor Arapov’s Trading Course | Arapov Education',
+  title: 'Trading for Beginners — Igor Arapov’s Course',
   description:
-    'Mark trends and levels, use volume to assess breakouts and retests, and practice a demo trade. Study with 7 videos and a PDF, in a group, or with a mentor.',
+    'A trading course for beginners. Learn how exchanges work, how to read a price chart, and how to place your first trade on a practice account.',
 };
 
 const courseEn: SeoConfig = {
@@ -85,9 +85,9 @@ const courseEn: SeoConfig = {
 
 
 const courseUaMetadata = {
-  title: 'Курс трейдингу Ігоря Арапова | Arapov Education',
+  title: 'Навчання трейдингу з нуля — курс Ігоря Арапова',
   description:
-    'Розмітка тренду й рівнів, пробій та ретест за обсягом, розрахунок ризику й угода на демо. Курс у записі з 7 відео та PDF, заняття в групі й з наставником.',
+    'Курс трейдингу для початківців. Дізнайтеся, як працює біржа, навчіться читати графік ціни та спробуйте укласти першу угоду на навчальному рахунку.',
 };
 
 const courseUa: SeoConfig = {
