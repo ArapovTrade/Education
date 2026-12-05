@@ -204,6 +204,23 @@
   color: #fff;
 }
 
+.body #join .recorded-access-note {
+  align-self: start;
+  margin: 7px 0 0;
+  padding-top: 4px;
+  color: var(--plan-copy);
+  font-size: .85rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.body #join .recorded-access-note a {
+  color: var(--plan-mark);
+  font-weight: 780;
+  text-decoration: underline;
+  text-underline-offset: .14em;
+}
+
 .body #join .price-consultation {
   display: flex;
   align-items: center;
