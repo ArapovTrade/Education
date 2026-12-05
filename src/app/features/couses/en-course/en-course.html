@@ -325,13 +325,13 @@
    </div>
  </section>
 
- <section class="approach" id="join" aria-labelledby="course-plans-title">
+ <section class="approach" id="join" courseFunnelTracking aria-labelledby="course-plans-title">
    <div class="wrap">
      <div class="section-head">
        <h2 id="course-plans-title">Compare <span>course plans</span></h2>
      </div>
      <div class="pricing-grid">
-       <div class="price-card">
+       <div class="price-card" data-course-plan="recorded">
          <div class="price-head">
            <h3>Recorded course</h3>
 
@@ -361,12 +361,12 @@
            </div>
 
             <a href="https://secure.wayforpay.com/button/b706f5fe9a77b"
-             class="btn btn-primary pulse-button"
+             class="btn btn-primary pulse-button AhrefsAnalytics-event-course_funnel AhrefsAnalytics-prop-plan-recorded AhrefsAnalytics-prop-action-checkout"
              >Choose recorded course</a
            >
          </div>
        </div>
-       <div class="price-card">
+       <div class="price-card" data-course-plan="group">
          <div class="price-head">
            <h3>Group course</h3>
            <div class="price">$750</div>
@@ -395,14 +395,22 @@
            </div>
 
             <a  href="https://secure.wayforpay.com/button/b1f94327a6c75"
-             class="btn btn-primary pulse-button"
+             class="btn btn-primary pulse-button AhrefsAnalytics-event-course_funnel AhrefsAnalytics-prop-plan-group AhrefsAnalytics-prop-action-checkout"
              >Choose group course</a
            >
+            <a
+              [href]="groupTelegramUrl"
+              target="_blank"
+              rel="noopener"
+              class="price-consultation AhrefsAnalytics-event-course_funnel AhrefsAnalytics-prop-plan-group AhrefsAnalytics-prop-action-telegram"
+            >
+              Ask about the schedule on Telegram
+            </a>
          </div>
        </div>
 
 
-       <div class="price-card featured">
+       <div class="price-card featured" data-course-plan="individual">
          <div class="price-head">
            <h3>One-to-one coaching</h3>
            <div class="price">$1500</div>
@@ -431,9 +439,17 @@
            </div>
 
             <a  href="https://secure.wayforpay.com/button/bcf8dd6b54ee2"
-             class="btn btn-primary pulse-button"
+             class="btn btn-primary pulse-button AhrefsAnalytics-event-course_funnel AhrefsAnalytics-prop-plan-individual AhrefsAnalytics-prop-action-checkout"
              >Choose one-to-one coaching</a
            >
+            <a
+              [href]="individualTelegramUrl"
+              target="_blank"
+              rel="noopener"
+              class="price-consultation AhrefsAnalytics-event-course_funnel AhrefsAnalytics-prop-plan-individual AhrefsAnalytics-prop-action-telegram"
+            >
+              Discuss coaching on Telegram
+            </a>
          </div>
        </div>
      </div>

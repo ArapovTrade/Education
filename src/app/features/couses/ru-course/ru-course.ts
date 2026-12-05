@@ -4,10 +4,11 @@ import { SEO_CONTENT } from '../../../core/config/seo-content';
 import { Router, NavigationEnd } from '@angular/router';
  import { LanguageSwitcher } from '../../../shared/language-switcher/language-switcher/language-switcher';
 import { ChatWidget } from '../../../layout/chat-widget/chat-widget';
+import { CourseFunnelTracking } from '../course-funnel-tracking';
 import { NgClass, NgStyle } from "../../../../../node_modules/@angular/common/types/_common_module-chunk";
 @Component({
   selector: 'app-ru-course',
-  imports: [LanguageSwitcher, ChatWidget],
+  imports: [LanguageSwitcher, ChatWidget, CourseFunnelTracking],
   templateUrl: './ru-course.html',
   styleUrls: [
     './ru-course.css',
@@ -23,6 +24,13 @@ import { NgClass, NgStyle } from "../../../../../node_modules/@angular/common/ty
 export class RuCourse implements OnInit {
   activeVideo: string | null = null;
   chartChoice: 'breakout' | 'retest' | null = null;
+
+  readonly groupTelegramUrl =
+    'https://t.me/ArapovTrader?text=' +
+    encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, расписание и язык занятий в мини-группе Arapov Education.');
+  readonly individualTelegramUrl =
+    'https://t.me/ArapovTrader?text=' +
+    encodeURIComponent('Здравствуйте! Хочу обсудить индивидуальное обучение в Arapov Education.');
 
   readonly recordedLessons = [
     {

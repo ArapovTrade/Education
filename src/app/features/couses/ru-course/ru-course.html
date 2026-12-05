@@ -326,13 +326,13 @@
    </div>
  </section>
 
- <section class="approach" id="join" aria-labelledby="course-plans-title">
+ <section class="approach" id="join" courseFunnelTracking aria-labelledby="course-plans-title">
    <div class="wrap">
      <div class="section-head">
        <h2 id="course-plans-title">Сравните <span>форматы обучения</span></h2>
      </div>
      <div class="pricing-grid">
-       <div class="price-card">
+       <div class="price-card" data-course-plan="recorded">
          <div class="price-head">
            <h3>Курс в записи</h3>
 
@@ -362,12 +362,12 @@
            </div>
 
             <a href="https://secure.wayforpay.com/button/b58be2e17c5a0"
-             class="btn btn-primary pulse-button"
+             class="btn btn-primary pulse-button AhrefsAnalytics-event-course_funnel AhrefsAnalytics-prop-plan-recorded AhrefsAnalytics-prop-action-checkout"
              >Выбрать курс в записи</a
            >
          </div>
        </div>
-       <div class="price-card">
+       <div class="price-card" data-course-plan="group">
          <div class="price-head">
            <h3>Групповое обучение</h3>
            <div class="price">$750</div>
@@ -396,14 +396,22 @@
            </div>
 
             <a  href="https://secure.wayforpay.com/button/b6c196ab80aaa"
-             class="btn btn-primary pulse-button"
+             class="btn btn-primary pulse-button AhrefsAnalytics-event-course_funnel AhrefsAnalytics-prop-plan-group AhrefsAnalytics-prop-action-checkout"
              >Выбрать групповой формат</a
            >
+            <a
+              [href]="groupTelegramUrl"
+              target="_blank"
+              rel="noopener"
+              class="price-consultation AhrefsAnalytics-event-course_funnel AhrefsAnalytics-prop-plan-group AhrefsAnalytics-prop-action-telegram"
+            >
+              Уточнить расписание в Telegram
+            </a>
          </div>
        </div>
 
 
-       <div class="price-card featured">
+       <div class="price-card featured" data-course-plan="individual">
          <div class="price-head">
            <h3>Индивидуальное обучение</h3>
            <div class="price">$1500</div>
@@ -432,9 +440,17 @@
            </div>
 
             <a  href="https://secure.wayforpay.com/button/bcd6a985d0c30"
-             class="btn btn-primary pulse-button"
+             class="btn btn-primary pulse-button AhrefsAnalytics-event-course_funnel AhrefsAnalytics-prop-plan-individual AhrefsAnalytics-prop-action-checkout"
              >Выбрать индивидуальный формат</a
            >
+            <a
+              [href]="individualTelegramUrl"
+              target="_blank"
+              rel="noopener"
+              class="price-consultation AhrefsAnalytics-event-course_funnel AhrefsAnalytics-prop-plan-individual AhrefsAnalytics-prop-action-telegram"
+            >
+              Обсудить формат в Telegram
+            </a>
          </div>
        </div>
      </div>

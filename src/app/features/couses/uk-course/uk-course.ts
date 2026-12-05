@@ -3,11 +3,12 @@ import { Router } from '@angular/router';
 import { SEO_CONTENT } from '../../../core/config/seo-content';
 import { Seoserv } from '../../../core/services/seoserv';
 import { ChatWidget } from '../../../layout/chat-widget/chat-widget';
+import { CourseFunnelTracking } from '../course-funnel-tracking';
 import { LanguageSwitcher } from '../../../shared/language-switcher/language-switcher/language-switcher';
 
 @Component({
   selector: 'app-uk-course',
-  imports: [LanguageSwitcher, ChatWidget],
+  imports: [LanguageSwitcher, ChatWidget, CourseFunnelTracking],
   templateUrl: './uk-course.html',
   styleUrls: [
     '../ru-course/ru-course.css',
@@ -25,6 +26,13 @@ export class UkCourse implements OnInit {
 
   activeVideo: string | null = null;
   chartChoice: 'breakout' | 'retest' | null = null;
+
+  readonly groupTelegramUrl =
+    'https://t.me/ArapovTrader?text=' +
+    encodeURIComponent('Вітаю! Підкажіть, будь ласка, розклад і мову занять у мінігрупі Arapov Education.');
+  readonly individualTelegramUrl =
+    'https://t.me/ArapovTrader?text=' +
+    encodeURIComponent('Вітаю! Хочу обговорити індивідуальне навчання в Arapov Education.');
   activeFaqIndex: number | null = null;
   isMenuOpen = false;
 

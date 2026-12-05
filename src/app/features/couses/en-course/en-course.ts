@@ -4,10 +4,11 @@ import { SEO_CONTENT } from '../../../core/config/seo-content';
 import { Router } from '@angular/router';
 import { LanguageSwitcher } from '../../../shared/language-switcher/language-switcher/language-switcher';
 import { ChatWidget } from '../../../layout/chat-widget/chat-widget';
+import { CourseFunnelTracking } from '../course-funnel-tracking';
 
 @Component({
   selector: 'app-en-course',
-  imports: [LanguageSwitcher, ChatWidget],
+  imports: [LanguageSwitcher, ChatWidget, CourseFunnelTracking],
   templateUrl: './en-course.html',
   styleUrls: [
     '../ru-course/ru-course.css',
@@ -23,6 +24,13 @@ import { ChatWidget } from '../../../layout/chat-widget/chat-widget';
 export class EnCourse implements OnInit {
   activeVideo: string | null = null;
   chartChoice: 'breakout' | 'retest' | null = null;
+
+  readonly groupTelegramUrl =
+    'https://t.me/ArapovTrader?text=' +
+    encodeURIComponent('Hi! Could you tell me the schedule and language for the Arapov Education group course?');
+  readonly individualTelegramUrl =
+    'https://t.me/ArapovTrader?text=' +
+    encodeURIComponent('Hi! I would like to discuss one-to-one coaching at Arapov Education.');
 
   readonly recordedLessons = [
     {

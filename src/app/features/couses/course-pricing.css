@@ -204,6 +204,24 @@
   color: #fff;
 }
 
+.body #join .price-consultation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--ed-brand);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.body #join .price-consultation:focus-visible,
 .body #join .price-card .btn:focus-visible,
 .body .cta-outer .cta .btn:focus-visible {
   outline: 3px solid var(--ed-accent);
