@@ -181,13 +181,13 @@
   }
 
   :host .body #join .pricing-grid {
-    grid-template-rows: auto repeat(3, minmax(min-content, 1fr)) auto;
+    grid-template-rows: auto repeat(3, minmax(min-content, 1fr)) auto auto;
     row-gap: 0;
   }
 
   :host .body #join .price-card {
     display: grid;
-    grid-row: span 5;
+    grid-row: span 6;
     grid-template-rows: subgrid;
     row-gap: 0;
   }
@@ -198,7 +198,7 @@
 
   :host .body #join .price-body {
     display: grid;
-    grid-row: span 4;
+    grid-row: span 5;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;
     padding-block: 0 18px;
