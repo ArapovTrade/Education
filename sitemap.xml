@@ -5,7 +5,7 @@
   <!-- Курс (лендинг) -->
   <url>
     <loc>https://arapov.education/ru/course</loc>
-    <lastmod>2026-04-24</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://arapov.education/ru/course" />
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://arapov.education/en/course-en</loc>
-    <lastmod>2026-04-24</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://arapov.education/ru/course" />
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://arapov.education/course-ua</loc>
-    <lastmod>2026-04-24</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ru" href="https://arapov.education/ru/course" />
