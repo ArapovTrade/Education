@@ -16,6 +16,8 @@ import { PublicAgrimentEn } from './features/documents/publicAgriments/public-ag
 import { PublicAgrimentUk } from './features/documents/publicAgriments/public-agriment-uk/public-agriment-uk';
 import { PublicAgrimentRu } from './features/documents/publicAgriments/public-agriment-ru/public-agriment-ru';
 
+import { LegalInfo } from './features/documents/legal-info/legal-info';
+
 export const routes: Routes = [
 
   { path: 'ru/course', component: RuCourse },
@@ -34,6 +36,10 @@ export const routes: Routes = [
   { path: 'en/public-agreement-en', component: PublicAgrimentEn },
   { path: 'public-agreement-ua', component: PublicAgrimentUk },
   
+  { path: 'legal-info-ua', component: LegalInfo, data: { language: 'ua' } },
+  { path: 'ru/legal-info', component: LegalInfo, data: { language: 'ru' } },
+  { path: 'en/legal-info', component: LegalInfo, data: { language: 'en' } },
+
   { path: '', redirectTo: 'course-ua', pathMatch: 'full' },
 
    

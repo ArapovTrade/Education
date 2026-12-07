@@ -321,7 +321,48 @@ const agreementUa: SeoConfig = {
 };
 // ---------- Экспорт единой структуры ----------
 
+const legalInfoAlternates = [
+  { hreflang: 'uk', href: BASE_URL + '/legal-info-ua' },
+  { hreflang: 'ru', href: BASE_URL + '/ru/legal-info' },
+  { hreflang: 'en', href: BASE_URL + '/en/legal-info' },
+  { hreflang: 'x-default', href: BASE_URL + '/legal-info-ua' },
+];
+
+const legalInfoShared = {
+  ogImage: OG_IMAGE,
+  siteName: SITE_NAME,
+  alternates: legalInfoAlternates,
+};
+
+const legalInfo: Record<'ua' | 'ru' | 'en', SeoConfig> = {
+  ua: {
+    ...legalInfoShared,
+    title: 'Юридична інформація — Arapov Education',
+    description: 'Реєстрація ФОП, відомості про виконавця, умови оплати та документи щодо навчання на Arapov Education.',
+    canonical: BASE_URL + '/legal-info-ua',
+    locale: 'uk_UA',
+    htmlLang: 'uk-UA',
+  },
+  ru: {
+    ...legalInfoShared,
+    title: 'Юридическая информация — Arapov Education',
+    description: 'Регистрация ФОП, сведения об исполнителе, условия оплаты и документы об обучении на Arapov Education.',
+    canonical: BASE_URL + '/ru/legal-info',
+    locale: 'ru_RU',
+    htmlLang: 'ru-RU',
+  },
+  en: {
+    ...legalInfoShared,
+    title: 'Legal information — Arapov Education',
+    description: 'Check the training provider’s Ukrainian business registration, payment terms and legal documents.',
+    canonical: BASE_URL + '/en/legal-info',
+    locale: 'en_US',
+    htmlLang: 'en-US',
+  },
+};
+
 export const SEO_CONTENT = {
+  legalInfo,
   course: {
     ru: courseRu,
     en: courseEn,

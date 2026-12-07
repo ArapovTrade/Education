@@ -1,0 +1,86 @@
+<header class="legal-header">
+  <div class="shell header-inner">
+    <a [href]="copy.courseUrl">
+      <img
+        src="/assets/images/ui-kit-arapov-trade-2-300x138.png"
+        width="150"
+        height="69"
+        alt="Arapov Education"
+      />
+    </a>
+    <app-language-switcher />
+  </div>
+</header>
+
+<main class="shell legal-info">
+  <a class="back-link" [href]="copy.courseUrl">← {{ copy.backToCourse }}</a>
+  <h1>{{ copy.title }}</h1>
+  <p class="lead">{{ copy.intro }}</p>
+
+  <section class="paper provider" aria-labelledby="provider-title">
+    <h2 id="provider-title">{{ copy.providerHeading }}</h2>
+    <p class="provider-name" lang="uk">ФОП Арапов Ігор Віталійович</p>
+    <p>{{ copy.location }}</p>
+
+    <dl class="registration">
+      <div>
+        <dt>{{ copy.registrationDateLabel }}</dt>
+        <dd><time datetime="2022-09-08">{{ copy.registrationDate }}</time></dd>
+      </div>
+      <div>
+        <dt>{{ copy.registerNumber }}</dt>
+        <dd>2010350000000200511</dd>
+      </div>
+      <div>
+        <dt>{{ copy.taxpayerNumber }}</dt>
+        <dd>3314507171</dd>
+      </div>
+    </dl>
+
+    <h3>{{ copy.activities }}</h3>
+    <ul>
+      <li>{{ copy.mainActivity }}</li>
+      <li>{{ copy.educationActivities }}</li>
+    </ul>
+
+    <p>{{ copy.verification }}</p>
+    <p>{{ copy.taxStatus }}</p>
+    <ul class="link-list">
+      <li><a href="https://usr.minjust.gov.ua/content/free-search">{{ copy.registryLink }}</a></li>
+      <li><a href="https://youcontrol.com.ua/catalog/fop_details/67489294/">{{ copy.registryCardLink }}</a></li>
+      <li><a href="https://ligazakon.net/catalog/id-6affad671ec55c100210ab5a-arapov-ihor-vitaliiovych">{{ copy.registryRecordLink }}</a></li>
+    </ul>
+  </section>
+
+  <section class="paper" aria-labelledby="services-title">
+    <h2 id="services-title">{{ copy.serviceHeading }}</h2>
+    <p>{{ copy.serviceScope }}</p>
+    <p>{{ copy.educationLaw }}</p>
+    <a href="https://data.rada.gov.ua/ogd/zak/perv/text/d547838.htm">{{ copy.educationLawLink }}</a>
+  </section>
+
+  <section class="paper" aria-labelledby="payment-title">
+    <h2 id="payment-title">{{ copy.paymentHeading }}</h2>
+    <p>{{ copy.payment }}</p>
+    <p>{{ copy.beforePaying }}</p>
+    <p>{{ copy.refunds }}</p>
+    <ul class="link-list">
+      <li><a [href]="copy.agreement.url + '#s7'">{{ copy.refundsLink }}</a></li>
+      <li><a [href]="copy.courseUrl + '#join'">{{ copy.plansLink }}</a></li>
+    </ul>
+  </section>
+
+  <section class="paper" aria-labelledby="documents-title">
+    <h2 id="documents-title">{{ copy.documentsHeading }}</h2>
+    <ul class="link-list">
+      <li><a [href]="copy.agreement.url">{{ copy.agreement.label }}</a></li>
+      <li><a [href]="copy.privacy.url">{{ copy.privacy.label }}</a></li>
+      <li><a [href]="copy.disclaimer.url">{{ copy.disclaimer.label }}</a></li>
+    </ul>
+    <p><a [href]="copy.agreement.url + '#s11'">{{ copy.providerDetails }}</a></p>
+    <p class="contact">
+      {{ copy.contact }}<br />
+      <a href="mailto:arapov.trade@gmail.com">arapov.trade&#64;gmail.com</a>
+    </p>
+  </section>
+</main>

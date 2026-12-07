@@ -8,6 +8,16 @@
   margin-bottom: clamp(26px, 4vw, 46px);
 }
 
+.body #join .course-provider {
+  text-align: center;
+}
+
+.body #join .course-provider a {
+  color: #075b79;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
 .body #join .pricing-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 26px);

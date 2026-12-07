@@ -16,6 +16,7 @@ const PAGE_GROUPS: PageRouteGroup[] = [
   { ru: 'ru/disclaimer-ru', en: 'en/disclaimer-en', ua: 'disclaimer-ua' },
   { ru: 'ru/privacy-policy', en: 'en/privacy-policy-en', ua: 'privacy-policy-ua' },
   { ru: 'ru/public-agreement', en: 'en/public-agreement-en', ua: 'public-agreement-ua' },
+  { ru: 'ru/legal-info', en: 'en/legal-info', ua: 'legal-info-ua' },
 ];
  
 const LANG_LABELS: Record<LangCode, string> = {
