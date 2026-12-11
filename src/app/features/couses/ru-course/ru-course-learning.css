@@ -299,3 +299,113 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+:host .body #join .course-plan-summary {
+  margin: .5rem 0 0;
+  color: var(--plan-copy, #d9e8ef);
+  font: 600 1rem/1.4 'Nunito Sans', system-ui, sans-serif;
+}
+
+:host .body .course-kit-open {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: .62rem .9rem;
+  border: 1px solid #a6d4d5;
+  border-radius: 8px;
+  color: var(--course-white);
+  background: transparent;
+  font: 800 .92rem/1.35 'Nunito Sans', system-ui, sans-serif;
+  text-align: start;
+  cursor: pointer;
+}
+
+:host .body .course-kit-open:hover {
+  background: rgb(255 255 255 / .13);
+}
+
+:host .body :is(.course-kit-open, .course-kit-close):focus-visible {
+  outline: 3px solid #00a6ba;
+  outline-offset: 3px;
+}
+
+:host .body .course-kit-dialog {
+  box-sizing: border-box;
+  width: min(820px, calc(100% - 28px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  color: var(--course-navy);
+  background: var(--course-white);
+  border: 1px solid #c4d8e0;
+  border-radius: 15px;
+  font-family: 'Nunito Sans', system-ui, sans-serif;
+}
+
+:host .body .course-kit-dialog::backdrop {
+  background: rgb(5 23 37 / .72);
+}
+
+:host .body .course-kit-dialog-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: #f2f8fa;
+  border-bottom: 1px solid #d0e0e6;
+}
+
+:host .body .course-kit-dialog-header h3 {
+  margin: 0;
+  color: var(--course-navy);
+  font: 800 1rem/1.4 'Nunito Sans', system-ui, sans-serif;
+  letter-spacing: normal;
+}
+
+:host .body .course-kit-close {
+  padding: .45rem .7rem;
+  color: #104554;
+  background: var(--course-white);
+  border: 1px solid #b5cdd6;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+:host .body .course-kit-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:host .body .course-kit-exercise {
+  padding: 18px clamp(16px, 3vw, 26px) 26px;
+}
+
+:host .body .course-kit-exercise h4 {
+  margin: 0 0 7px;
+  color: var(--course-navy);
+  font-size: 1.1rem;
+}
+
+:host .body .course-kit-exercise p {
+  margin: 0 0 12px;
+  color: var(--course-navy);
+}
+
+:host .body .course-kit-exercise details {
+  padding: 12px 14px;
+  border: 1px solid #d0e0e6;
+  border-radius: 8px;
+  background: #f2f8fa;
+}
+
+:host .body .course-kit-exercise summary {
+  font-weight: 800;
+  cursor: pointer;
+}
+
+:host .body .course-kit-exercise details p {
+  margin: 8px 0 0;
+}

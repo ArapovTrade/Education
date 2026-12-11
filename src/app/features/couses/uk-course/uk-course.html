@@ -173,35 +173,35 @@
           }
         </ol>
         <aside class="course-kit" aria-labelledby="course-kit-title">
-          <img
-            class="course-kit-art"
-            src="/assets/images/course/course-guide-art.webp"
-            width="2048"
-            height="768"
-            alt=""
-            loading="lazy"
-          />
+          <img class="course-kit-art" src="/assets/images/course/guide-training-chart-uk.png"
+            width="1600" height="600" alt="Рівень 100, пробій у точці 1 і повернення до рівня знизу в точці 2." loading="lazy" />
           <div class="course-kit-content">
-            <h3 id="course-kit-title">Посібник із розборами графіків</h3>
-            <p>
-              У посібнику є розмічені графіки, завдання й відповіді для самоперевірки. Посилання
-              ведуть одразу до потрібних фрагментів уроків.
-            </p>
-            <dl>
-              <div>
-                <dt>розділи</dt>
-                <dd>32</dd>
-              </div>
-              <div>
-                <dt>посилання на фрагменти уроків</dt>
-                <dd>34</dd>
-              </div>
-              <div>
-                <dt>етапів із самоперевіркою</dt>
-                <dd>7</dd>
-              </div>
-            </dl>
+            <h3 id="course-kit-title">Як працювати з посібником</h3>
+            <p>Розмічений графік, коротке завдання і відповідь для самоперевірки. З посібника можна одразу перейти до потрібного фрагмента відеоуроку.</p>
+            <button
+              type="button"
+              class="course-kit-open"
+              aria-haspopup="dialog"
+              (click)="guideExample.showModal()"
+            >
+              Відкрити навчальний приклад
+            </button>
           </div>
+          <dialog #guideExample class="course-kit-dialog" aria-labelledby="course-kit-dialog-title">
+            <form method="dialog" class="course-kit-dialog-header">
+              <h3 id="course-kit-dialog-title">Навчальний приклад на умовних даних</h3>
+              <button type="submit" class="course-kit-close" autofocus>Закрити</button>
+            </form>
+            <img src="/assets/images/course/guide-training-chart-uk.png" width="1600" height="600" alt="Рівень 100, пробій у точці 1 і повернення до рівня знизу в точці 2." loading="lazy" />
+            <div class="course-kit-exercise">
+              <h4>Завдання</h4>
+              <p>Подивіться на свічку в точці 2. Ціна піднялася до рівня 100. Вище чи нижче рівня закрилася свічка? Що сталося з ціною далі?</p>
+              <details>
+                <summary>Звірити свій розбір</summary>
+                <p>Ціна ненадовго піднялася вище 100. Свічка закрилася нижче рівня, і наступні свічки пішли вниз. Так на цій схемі виглядає ретест пробитої підтримки знизу.</p>
+              </details>
+            </div>
+          </dialog>
         </aside>
       </div>
     </div>
@@ -415,26 +415,27 @@
             <h3>Курс у записі</h3>
 
             <div class="price">$200</div>
+            <p class="course-plan-summary">Самостійний курс у вашому темпі</p>
           </div>
           <div class="price-body">
             <div class="feature-row">
               <span class="check">✓</span>
               <div>
-                <strong>7 відеоуроків</strong><span>Українською, англійською або російською</span>
+                <strong>7 закритих відеоуроків на YouTube</strong><span>Українською, англійською або російською</span>
               </div>
             </div>
             <div class="feature-row">
               <span class="check">✓</span>
               <div>
-                <strong>Посібник із 32 розділів</strong
-                ><span>Графіки, завдання й посилання на потрібні фрагменти уроків</span>
+                <strong>PDF-посібник із 32 розділів</strong
+                ><span>Відкриваєте розбір графіка й переходите до потрібного моменту відеоуроку</span>
               </div>
             </div>
             <div class="feature-row">
               <span class="check">✓</span>
               <div>
-                <strong>7 етапів із самоперевіркою</strong>
-                <span>Контрольні завдання зі зразками й критеріями перевірки</span>
+                <strong>7 етапів практики із самоперевіркою</strong>
+                <span>Виконуєте завдання на графіках і звіряєте свої рішення зі зразками та критеріями</span>
               </div>
             </div>
 

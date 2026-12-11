@@ -144,17 +144,35 @@
          }
        </ol>
        <aside class="course-kit" aria-labelledby="course-kit-title">
-         <img class="course-kit-art" src="/assets/images/course/course-guide-art.webp"
-           width="2048" height="768" alt="" loading="lazy" />
+         <img class="course-kit-art" src="/assets/images/course/guide-training-chart-ru.png"
+           width="1600" height="600" alt="Уровень 100, пробой в точке 1 и возврат к уровню снизу в точке 2." loading="lazy" />
          <div class="course-kit-content">
-           <h3 id="course-kit-title">Пособие с разборами графиков</h3>
-           <p>В пособии есть размеченные графики, задания и ответы для самопроверки. Ссылки ведут прямо к нужным фрагментам уроков.</p>
-           <dl>
-             <div><dt>главы</dt><dd>32</dd></div>
-             <div><dt>ссылки на фрагменты уроков</dt><dd>34</dd></div>
-             <div><dt>этапов с самопроверкой</dt><dd>7</dd></div>
-           </dl>
+           <h3 id="course-kit-title">Как работать с пособием</h3>
+           <p>Размеченный график, короткое задание и ответ для самопроверки. Из пособия можно сразу перейти к нужному фрагменту видеоурока.</p>
+           <button
+             type="button"
+             class="course-kit-open"
+             aria-haspopup="dialog"
+             (click)="guideExample.showModal()"
+           >
+             Открыть учебный пример
+           </button>
          </div>
+         <dialog #guideExample class="course-kit-dialog" aria-labelledby="course-kit-dialog-title">
+           <form method="dialog" class="course-kit-dialog-header">
+             <h3 id="course-kit-dialog-title">Учебный пример на условных данных</h3>
+             <button type="submit" class="course-kit-close" autofocus>Закрыть</button>
+           </form>
+           <img src="/assets/images/course/guide-training-chart-ru.png" width="1600" height="600" alt="Уровень 100, пробой в точке 1 и возврат к уровню снизу в точке 2." loading="lazy" />
+           <div class="course-kit-exercise">
+             <h4>Задание</h4>
+             <p>Посмотрите на свечу в точке 2. Цена поднялась к уровню 100. Свеча закрылась выше или ниже уровня? Что было с ценой дальше?</p>
+             <details>
+               <summary>Сверить свой разбор</summary>
+               <p>Цена ненадолго поднялась выше 100. Свеча закрылась ниже уровня, и затем цена снизилась. Так на этой схеме выглядит ретест пробитой поддержки снизу.</p>
+             </details>
+           </div>
+         </dialog>
        </aside>
      </div>
    </div>
@@ -334,27 +352,28 @@
            <h3>Курс в записи</h3>
 
            <div class="price">$200</div>
+           <p class="course-plan-summary">Самостоятельный курс в вашем темпе</p>
          </div>
          <div class="price-body">
            <div class="feature-row">
              <span class="check">✓</span>
              <div>
-               <strong>7 видеоуроков</strong
+               <strong>7 закрытых видеоуроков на YouTube</strong
                ><span>На русском, украинском или английском</span>
              </div>
            </div>
            <div class="feature-row">
              <span class="check">✓</span>
              <div>
-               <strong>Пособие из 32 глав</strong
-               ><span>Графики, задания и ссылки на нужные моменты уроков</span>
+               <strong>PDF-пособие из 32 глав</strong
+               ><span>Открываете разбор графика и переходите к нужному моменту видеоурока</span>
              </div>
            </div>
            <div class="feature-row">
              <span class="check">✓</span>
              <div>
-               <strong>7 этапов с самопроверкой</strong>
-               <span>Контрольные задания с образцами и критериями проверки</span>
+               <strong>7 этапов практики с самопроверкой</strong>
+               <span>Выполняете задания на графиках и сверяете решения с образцами и критериями</span>
              </div>
            </div>
 
