@@ -1,5 +1,5 @@
 <div class="body">
-  <div class="header">
+  <header class="header" courseMenu #menu="courseMenu">
     <div class="wrap nav">
       <div class="logo">
         <img
@@ -14,15 +14,14 @@
           height="80"
           alt="Курс із трейдингу з наставником"
           fetchpriority="high"
-          loading="lazy"
         />
       </div>
 
-      <nav id="course-navigation" class="nav-links" [class.open]="isMenuOpen">
-        <a href="/course-ua#about" (click)="scrollTo($event, 'about')">Приклад</a>
-        <a href="/course-ua#program" (click)="scrollTo($event, 'program')">Програма</a>
-        <a href="/course-ua#join" (click)="scrollTo($event, 'join')">Тарифи</a>
-        <a href="/course-ua#author" (click)="scrollTo($event, 'author')">Про автора</a>
+      <nav id="course-navigation" class="nav-links" [class.open]="menu.open()">
+        <a [routerLink]="[]" fragment="about" queryParamsHandling="preserve">Приклад</a>
+        <a [routerLink]="[]" fragment="program" queryParamsHandling="preserve">Програма</a>
+        <a [routerLink]="[]" fragment="join" queryParamsHandling="preserve">Тарифи</a>
+        <a [routerLink]="[]" fragment="author" queryParamsHandling="preserve">Про автора</a>
       </nav>
       <div class="nav-right">
         <app-language-switcher />
@@ -32,15 +31,16 @@
           type="button"
           aria-label="Меню"
           aria-controls="course-navigation"
-          [attr.aria-expanded]="isMenuOpen"
+          [attr.aria-expanded]="menu.open()"
           class="burger"
-          (click)="toggleMenu()"
-          [class.open]="isMenuOpen"
+          (click)="menu.toggle()"
+          [class.open]="menu.open()"
         ></button>
       </div>
     </div>
-  </div>
+  </header>
 
+  <main>
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
@@ -54,10 +54,10 @@
           Першу угоду спробуєте укласти на навчальному рахунку з віртуальними коштами.
         </p>
         <div class="hero-cta">
-          <a href="/course-ua#join" (click)="scrollTo($event, 'join')" class="btn btn-primary"
+          <a [routerLink]="[]" fragment="join" queryParamsHandling="preserve" class="btn btn-primary"
             >Порівняти формати</a
           >
-          <a href="/course-ua#program" (click)="scrollTo($event, 'program')" class="btn btn-outline"
+          <a [routerLink]="[]" fragment="program" queryParamsHandling="preserve" class="btn btn-outline"
             >Переглянути програму</a
           >
         </div>
@@ -76,7 +76,7 @@
     </div>
   </section>
 
-  <section id="about" class="course-workshop" aria-labelledby="course-workshop-title">
+  <section tabindex="-1" id="about" class="course-workshop" aria-labelledby="course-workshop-title">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Завдання з графіком</div>
@@ -141,7 +141,7 @@
               }
             }
           </div>
-          <a class="workshop-link" href="/course-ua#program" (click)="scrollTo($event, 'program')">
+          <a class="workshop-link" [routerLink]="[]" fragment="program" queryParamsHandling="preserve">
             Де це в програмі <span aria-hidden="true">↓</span>
           </a>
         </div>
@@ -149,7 +149,7 @@
     </div>
   </section>
 
-  <section id="program" class="program" aria-labelledby="course-curriculum-title">
+  <section tabindex="-1" id="program" class="program" aria-labelledby="course-curriculum-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="course-curriculum-title">Програма курсу в записі</h2>
@@ -172,7 +172,7 @@
             </li>
           }
         </ol>
-        <aside class="course-kit" aria-labelledby="course-kit-title">
+        <div class="course-kit" aria-labelledby="course-kit-title">
           <img class="course-kit-art" src="/assets/images/course/guide-training-chart-uk.png"
             width="1600" height="600" alt="Рівень 100, пробій у точці 1 і повернення до рівня знизу в точці 2." loading="lazy" />
           <div class="course-kit-content">
@@ -202,12 +202,12 @@
               </details>
             </div>
           </dialog>
-        </aside>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="youtube" class="youtube-section">
+  <section tabindex="-1" id="youtube" class="youtube-section">
     <div class="wrap">
       <div class="section-head youtube-head">
         <h2>Відкриті відео Ігоря Арапова</h2>
@@ -245,7 +245,7 @@
               >
                 <img
                   src="/assets/images/course/video-tmiHem6NOZs-uk-v2.webp"
-                  alt=""
+                  width="1280" height="720" alt=""
                   loading="lazy"
                 />
                 <span class="video-play-icon" aria-hidden="true"></span>
@@ -290,7 +290,7 @@
                 aria-label="Відтворити на YouTube. Як учень почав вивчати трейдинг у 73 роки"
                 (click)="activeVideo = 'fcRKxFr-EW4'"
               >
-                <img src="/assets/images/course/video-fcRKxFr-EW4-uk.webp" alt="" loading="lazy" />
+                <img src="/assets/images/course/video-fcRKxFr-EW4-uk.webp" width="1280" height="720" alt="" loading="lazy" />
                 <span class="video-play-icon" aria-hidden="true"></span>
               </button>
             }
@@ -334,7 +334,7 @@
                 aria-label="Відтворити на YouTube. Як працює біржа. Заявки, ф’ючерси, короткі позиції й торгові сесії"
                 (click)="activeVideo = 'DkEHZrMlzBg'"
               >
-                <img src="/assets/images/course/video-ZKM7erNi_xA-uk.webp" alt="" loading="lazy" />
+                <img src="/assets/images/course/video-ZKM7erNi_xA-uk.webp" width="1280" height="720" alt="" loading="lazy" />
                 <span class="video-play-icon" aria-hidden="true"></span>
               </button>
             }
@@ -377,7 +377,7 @@
                 aria-label="Відтворити на YouTube. Технічний аналіз із нуля. Рівні, патерни й хибний пробій"
                 (click)="activeVideo = 'cwTS-V00I_o'"
               >
-                <img src="/assets/images/course/video-hch9D_3hVrg-uk.webp" alt="" loading="lazy" />
+                <img src="/assets/images/course/video-hch9D_3hVrg-uk.webp" width="1280" height="720" alt="" loading="lazy" />
                 <span class="video-play-icon" aria-hidden="true"></span>
               </button>
             }
@@ -542,7 +542,7 @@
     </div>
   </section>
 
-  <section id="author" aria-labelledby="course-author-title">
+  <section tabindex="-1" id="author" aria-labelledby="course-author-title">
     <div class="wrap author-grid author">
       <div class="image-wrapper">
         <div class="author-photo">
@@ -554,8 +554,8 @@
               /assets/images/fajl-38-768x1154.jpg  768w,
               /assets/images/fajl-38.jpg          1000w
             "
-            sizes="(max-width: 1000px) 100vw, 1000px"
-            loading="eager"
+            sizes="(max-width: 760px) 90vw, 420px"
+            width="1000" height="1503" loading="lazy"
             alt="Ігор Арапов"
             style="width: 100%; height: 100%; object-fit: cover; object-position: center top"
           />
@@ -700,7 +700,7 @@
     </div>
   </section>
 
-  <section id="faq" class="faq" aria-labelledby="course-faq-title">
+  <section tabindex="-1" id="faq" class="faq" aria-labelledby="course-faq-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="course-faq-title">Відповіді на <span class="accent-teal">ваші запитання</span></h2>
@@ -744,6 +744,8 @@
     </div>
   </section>
 
+  </main>
+
   <footer>
     <div class="wrap">
       <div class="footer-grid">
@@ -756,7 +758,7 @@
                 /assets/images/ui-kit-arapov-trade-1-1-768x329.png 768w,
                 /assets/images/ui-kit-arapov-trade-1-1.png         782w
               "
-              sizes="(max-width: 782px) 100vw, 782px"
+              sizes="186px"
               width="782"
               height="335"
               loading="lazy"
@@ -778,7 +780,7 @@
           </p>
         </div>
         <div class="footer-col">
-          <h4>Посилання</h4>
+          <h2>Посилання</h2>
           <ul>
             <li>
               <a
@@ -804,7 +806,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Наші проєкти</h4>
+          <h2>Наші проєкти</h2>
           <ul>
             <li>
               <a href="https://arapovtrade.com/uk/freestudying">Безкоштовне навчання трейдингу</a>
@@ -813,7 +815,7 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Контакти</h4>
+          <h2>Контакти</h2>
           <ul>
             <li>
               <a href="mailto:arapov.trade@gmail.com" class="mail-link" aria-label="Email">
@@ -934,4 +936,4 @@
   </footer>
 </div>
 
-<app-chat-widget></app-chat-widget>
+<app-chat-widget language="uk"></app-chat-widget>

@@ -79,11 +79,6 @@
   inset-inline: auto -9px;
   min-width: 64px;
   border-radius: 9px;
-  visibility: hidden;
-}
-
-:host ::ng-deep .body > .header .lang-switcher--open .lang-switcher__list {
-  visibility: visible;
 }
 
 :host ::ng-deep .body > .header .lang-switcher__list a {
@@ -102,7 +97,7 @@
   outline-offset: 2px;
 }
 
-.body > section[id] {
+.body > main > section[id] {
   scroll-margin-top: 88px;
 }
 
@@ -136,7 +131,7 @@
   font-size: .9rem;
 }
 
-.body > footer .footer-col h4 {
+.body > footer .footer-col h2 {
   border: 0;
   padding: 0;
   margin: 0 0 14px;
@@ -254,7 +249,7 @@
     transform: translateY(-3.5px) rotate(-45deg);
   }
 
-  .body > section[id] {
+  .body > main > section[id] {
     scroll-margin-top: 76px;
   }
 

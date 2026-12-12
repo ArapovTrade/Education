@@ -1,16 +1,12 @@
-// core/config/seo-content.ts
-//
-// Единый источник SEO-данных для всех языковых версий сайта.
-// Используется в связке с SeoService: this.seo.set(SEO_CONTENT.course.ru)
-//
-// Заполнено на основе реального HTML оригинального сайта (arapov.education)
-// по состоянию на момент выгрузки. Проверяй актуальность, если контент
-// на оригинале поменяется.
-
 import { SeoConfig } from '../services/seoserv';
 
-export const BASE_URL = 'https://arapov.education'; // поменяй на свой домен
-const OG_IMAGE = `${BASE_URL}/assets/images/arapov-copytrade-3-300x195.jpg`; // перезалей картинку к себе, не тяни с чужого домена
+export const BASE_URL = 'https://arapov.education';
+const OG_IMAGE = {
+  url: `${BASE_URL}/assets/images/ui-kit-arapov-trade-2.png`,
+  width: 782,
+  height: 359,
+};
+const COURSE_MODIFIED = '2026-12-11T18:33:07+02:00';
 const SITE_NAME = 'Arapov Education';
 
 // ---------- Курс (лендинг) ----------
@@ -25,13 +21,11 @@ const courseRu: SeoConfig = {
   ...courseRuMetadata,
   canonical: `${BASE_URL}/ru/course`,
   ogImage: OG_IMAGE,
-  ogImageWidth: 782,
-  ogImageHeight: 359,
   locale: 'ru_RU',
   htmlLang: 'ru-RU',
   siteName: SITE_NAME,
   publishedTime: '2025-10-05T23:07:46+00:00',
-  modifiedTime: '2026-04-24T14:27:37+00:00',
+  modifiedTime: COURSE_MODIFIED,
   readingTime: '4 минуты',
   alternates: [
     { hreflang: 'ru', href: `${BASE_URL}/ru/course` },
@@ -39,13 +33,13 @@ const courseRu: SeoConfig = {
     { hreflang: 'uk', href: `${BASE_URL}/course-ua` },
     { hreflang: 'x-default', href: `${BASE_URL}/course-ua` },
   ],
-  jsonLd: buildArticleJsonLd({
+  jsonLd: buildCourseJsonLd({
     url: `${BASE_URL}/ru/course`,
     headline: courseRuMetadata.title,
     description: courseRuMetadata.description,
     inLanguage: 'ru-RU',
     published: '2025-10-05T23:07:46+00:00',
-    modified: '2026-04-24T14:27:37+00:00',
+    modified: COURSE_MODIFIED,
   }),
 };
 
@@ -59,13 +53,11 @@ const courseEn: SeoConfig = {
   ...courseEnMetadata,
   canonical: `${BASE_URL}/en/course-en`,
   ogImage: OG_IMAGE,
-  ogImageWidth: 782,
-  ogImageHeight: 359,
   locale: 'en_US',
   htmlLang: 'en-US',
   siteName: SITE_NAME,
   publishedTime: '2025-10-07T23:19:47+00:00',
-  modifiedTime: '2026-04-24T14:31:34+00:00',
+  modifiedTime: COURSE_MODIFIED,
   readingTime: '5 minutes',
   alternates: [
     { hreflang: 'ru', href: `${BASE_URL}/ru/course` },
@@ -73,13 +65,13 @@ const courseEn: SeoConfig = {
     { hreflang: 'uk', href: `${BASE_URL}/course-ua` },
     { hreflang: 'x-default', href: `${BASE_URL}/course-ua` },
   ],
-  jsonLd: buildArticleJsonLd({
+  jsonLd: buildCourseJsonLd({
     url: `${BASE_URL}/en/course-en`,
     headline: courseEnMetadata.title,
     description: courseEnMetadata.description,
     inLanguage: 'en-US',
     published: '2025-10-07T23:19:47+00:00',
-    modified: '2026-04-24T14:31:34+00:00',
+    modified: COURSE_MODIFIED,
   }),
 };
 
@@ -94,13 +86,11 @@ const courseUa: SeoConfig = {
   ...courseUaMetadata,
   canonical: `${BASE_URL}/course-ua`,
   ogImage: OG_IMAGE,
-  ogImageWidth: 782,
-  ogImageHeight: 359,
-  locale: 'uk_UA', // на оригинале почему-то стоит en_US в og:locale (баг WP-плагина) — тут ставим правильный uk_UA
+  locale: 'uk_UA',
   htmlLang: 'uk-UA',
   siteName: SITE_NAME,
   publishedTime: '2025-10-16T15:57:17+00:00',
-  modifiedTime: '2026-04-24T14:32:49+00:00',
+  modifiedTime: COURSE_MODIFIED,
   readingTime: '4 хвилини',
   alternates: [
     { hreflang: 'ru', href: `${BASE_URL}/ru/course` },
@@ -108,27 +98,24 @@ const courseUa: SeoConfig = {
     { hreflang: 'uk', href: `${BASE_URL}/course-ua` },
     { hreflang: 'x-default', href: `${BASE_URL}/course-ua` },
   ],
-  jsonLd: buildArticleJsonLd({
+  jsonLd: buildCourseJsonLd({
     url: `${BASE_URL}/course-ua`,
     headline: courseUaMetadata.title,
     description: courseUaMetadata.description,
     inLanguage: 'uk-UA',
     published: '2025-10-16T15:57:17+00:00',
-    modified: '2026-04-24T14:32:49+00:00',
+    modified: COURSE_MODIFIED,
   }),
 };
 
 // ---------- Privacy Policy ----------
-// TODO: открой /privacy-policy/, /en/privacy-policy-en/, /ua/privacy-policy-ua/
-// на оригинале через DevTools -> Elements -> <head> и вставь точный title/description.
-// Ниже — заготовка со структурой, чтобы не забыть ни одно поле.
 
 const privacyPolicyRu: SeoConfig = {
   title: 'Политика Конфиденциальности - Arapov Education',
   description:
     'Политика конфиденциальности описывает порядок сбора, хранения и защиты персональных данных пользователей. Узнайте, как мы обеспечиваем вашу безопасность.',
   canonical: `${BASE_URL}/ru/privacy-policy`,
-  ogImage: OG_IMAGE, // на оригинале для RU-версии og:image не задан вообще, используем дефолтную
+  ogImage: OG_IMAGE,
   locale: 'ru_RU',
   htmlLang: 'ru-RU',
   siteName: SITE_NAME,
@@ -149,9 +136,7 @@ const privacyPolicyEn: SeoConfig = {
   description:
     "The Privacy Policy describes the procedure for collecting, storing, and protecting users' personal data. Learn how we ensure your security.",
   canonical: `${BASE_URL}/en/privacy-policy-en`,
-  ogImage: `${BASE_URL}/wp-content/uploads/2025/09/privacy-policy.jpg`, // TODO: перезалить к себе в assets
-  ogImageWidth: 1920,
-  ogImageHeight: 1080,
+  ogImage: OG_IMAGE,
   locale: 'en_US',
   htmlLang: 'en-US',
   siteName: SITE_NAME,
@@ -172,7 +157,7 @@ const privacyPolicyUa: SeoConfig = {
   description:
     'Політика конфіденційності описує порядок збору, зберігання та захисту персональних даних користувачів. Дізнайтеся, як ми забезпечуємо вашу безпеку.',
   canonical: `${BASE_URL}/privacy-policy-ua`,
-  ogImage: OG_IMAGE, // на оригинале og:locale для UA-версии тоже стоит en_US (тот же баг), og:image не задан
+  ogImage: OG_IMAGE,
   locale: 'uk_UA',
   htmlLang: 'uk-UA',
   siteName: SITE_NAME,
@@ -196,7 +181,7 @@ const disclaimerRu: SeoConfig = {
   description:
     'Отказ от ответственности содержит правовую информацию и ограничения по использованию материалов сайта. Пожалуйста, внимательно ознакомьтесь с условиями.',
   canonical: `${BASE_URL}/ru/disclaimer-ru`,
-  ogImage: OG_IMAGE, // на оригинале og:image не задан
+  ogImage: OG_IMAGE,
   locale: 'ru_RU',
   htmlLang: 'ru-RU',
   siteName: SITE_NAME,
@@ -217,9 +202,7 @@ const disclaimerEn: SeoConfig = {
   description:
     "The Disclaimer contains legal information and limitations on the use of the site's materials. Please read the terms carefully.",
   canonical: `${BASE_URL}/en/disclaimer-en`,
-  ogImage: `${BASE_URL}/wp-content/uploads/2025/09/disclaimer.jpg`, // TODO: перезалить к себе в assets
-  ogImageWidth: 1920,
-  ogImageHeight: 1080,
+  ogImage: OG_IMAGE,
   locale: 'en_US',
   htmlLang: 'en-US',
   siteName: SITE_NAME,
@@ -240,7 +223,7 @@ const disclaimerUa: SeoConfig = {
   description:
     'Відмова від відповідальності містить правову інформацію та обмеження щодо використання матеріалів сайту. Будь ласка, уважно ознайомтеся з умовами.',
   canonical: `${BASE_URL}/disclaimer-ua`,
-  ogImage: OG_IMAGE, // на оригинале og:locale стоит en_US (тот же баг плагина), og:image не задан
+  ogImage: OG_IMAGE,
   locale: 'uk_UA',
   htmlLang: 'uk-UA',
   siteName: SITE_NAME,
@@ -282,9 +265,7 @@ const agreementEN: SeoConfig = {
   description:
     'The Public Offer Agreement defines the terms of service provision and user rights. Please review the official document before using the website.',
   canonical: `${BASE_URL}/en/public-agreement-en`,
-  ogImage: `${BASE_URL}/wp-content/uploads/2025/09/public-offer.jpg`, // TODO: перезалить к себе в assets
-  ogImageWidth: 1920,
-  ogImageHeight: 1080,
+  ogImage: OG_IMAGE,
   locale: 'en_US',
   htmlLang: 'en-US',
   siteName: SITE_NAME,
@@ -385,9 +366,9 @@ export const SEO_CONTENT = {
   },
 } as const;
 
-// ---------- Хелпер для JSON-LD (упрощённая схема Article, аналог Rank Math) ----------
+// ---------- Хелпер для JSON-LD (страница курса) ----------
 
-function buildArticleJsonLd(params: {
+function buildCourseJsonLd(params: {
   url: string;
   headline: string;
   description: string;
@@ -395,7 +376,7 @@ function buildArticleJsonLd(params: {
   published: string;
   modified: string;
 }) {
-  const personId = `${BASE_URL}/#person`;
+  const organizationId = `${BASE_URL}/#organization`;
   const websiteId = `${BASE_URL}/#website`;
 
 
@@ -403,8 +384,8 @@ function buildArticleJsonLd(params: {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': ['Person', 'Organization'],
-        '@id': personId,
+        '@type': 'Organization',
+        '@id': organizationId,
         name: SITE_NAME,
         logo: {
           '@type': 'ImageObject',
@@ -419,7 +400,7 @@ function buildArticleJsonLd(params: {
         '@id': websiteId,
         url: BASE_URL,
         name: SITE_NAME,
-        publisher: { '@id': personId },
+        publisher: { '@id': organizationId },
         inLanguage: params.inLanguage,
       },
       {
@@ -433,12 +414,15 @@ function buildArticleJsonLd(params: {
         inLanguage: params.inLanguage,
       },
       {
-        '@type': 'Article',
-        headline: params.headline,
-        description: params.description, 
+        '@type': 'Course',
+        '@id': `${params.url}#course`,
+        url: params.url,
+        provider: { '@id': organizationId },
+        name: params.headline,
+        description: params.description,
         datePublished: params.published,
         dateModified: params.modified,
-        publisher: { '@id': personId },
+        publisher: { '@id': organizationId },
         isPartOf: { '@id': `${params.url}#webpage` },
         mainEntityOfPage: { '@id': `${params.url}#webpage` },
         inLanguage: params.inLanguage,

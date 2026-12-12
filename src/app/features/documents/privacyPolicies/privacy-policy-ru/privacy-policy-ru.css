@@ -505,3 +505,15 @@ h1, h2, h3, h4 {
     font-size: 15px;
   }
 }
+/* Let the long title fit as two complete words on a narrow screen. */
+@media (max-width: 400px) {
+  .section-head h1 {
+    font-size: clamp(17px, 5.4vw, 20px);
+    letter-spacing: .025em;
+  }
+
+  .legal-head h2 {
+    font-size: clamp(16px, 5vw, 20px);
+    letter-spacing: .01em;
+  }
+}

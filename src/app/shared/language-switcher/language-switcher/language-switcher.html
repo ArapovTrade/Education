@@ -1,14 +1,14 @@
 <div
   class="lang-switcher"
   [class.lang-switcher--open]="isOpen()"
-  [style.--langs]="languages.length - 1"
 >
   <button
     class="lang-switcher__toggle"
     type="button"
     [attr.aria-expanded]="isOpen()"
-    aria-haspopup="listbox"
-    (click)="toggle($event)"
+    aria-controls="language-options"
+    [attr.aria-label]="label + ' ' + currentLang.label"
+    (click)="toggle()"
   >
     <span class="lang-switcher__code">{{ currentLang.label }}</span>
     <svg
@@ -23,15 +23,10 @@
     </svg>
   </button>
 
-  <ul
-    #listRef
-    class="lang-switcher__list"
-    role="listbox"
-    [style.max-height.px]="isOpen() ? listHeight() : 0"
-  >
+  <ul id="language-options" class="lang-switcher__list" [hidden]="!isOpen()">
     @for (lang of languages; track lang.code) {
       @if (lang.code !== currentLang.code) {
-        <li role="option" [attr.aria-selected]="false">
+        <li>
           <a
             [href]="lang.route"
             [lang]="lang.code === 'ua' ? 'uk' : lang.code"

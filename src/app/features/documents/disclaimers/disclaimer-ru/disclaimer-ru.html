@@ -1,5 +1,5 @@
 <div class="body">
-  <div class="header">
+  <header class="header">
     <div class="wrap nav">
       <div class="logo">
         <img
@@ -14,20 +14,16 @@
           height="80"
           alt="Курс по трейдингу с наставником"
           fetchpriority="high"
-          loading="lazy"
         />
       </div>
 
       <div class="nav-right">
         <app-language-switcher />
-
-        <button id="burgerBtn" class="burger" (click)="toggleMenu()" [class.open]="isMenuOpen">
-          <!-- иконка бургера -->
-        </button>
       </div>
     </div>
-  </div>
+  </header>
 
+  <main class="document-page">
   <section id="for-whom" class="for-whom">
     <div class="wrap">
       <div class="section-head">
@@ -153,4 +149,5 @@
       </div>
     </div>
   </section>
+  </main>
 </div>

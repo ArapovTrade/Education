@@ -1,5 +1,45 @@
-/* You can add global styles to this file, and also import other style files */
 body {
- 
-  margin: 0 ;   
+  margin: 0;
+}
+
+/* Shared document layout and accessible colour on the white document cards. */
+.document-page .section-head,
+.document-page .legal-grid,
+.document-page .legal-card,
+.document-page .legal-item > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.document-page .legal-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.document-page .section-head h1,
+.document-page .section-head p {
+  max-width: 100%;
+}
+
+.document-page .legal-card h2[id] {
+  scroll-margin-top: 105px;
+}
+
+.document-page .section-head .accent-teal,
+.document-page .legal-section .legal-card .legal-item a,
+.document-page #disclaimer a.back-link:hover {
+  color: #08666a;
+}
+
+.document-page .legal-section .legal-card .legal-item a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.document-page .legal-section .legal-card .legal-item a:is(:hover, :focus-visible) {
+  color: #0c243c;
+}
+
+.document-page a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }

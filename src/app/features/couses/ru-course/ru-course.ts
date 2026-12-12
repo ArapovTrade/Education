@@ -1,24 +1,24 @@
-import { afterNextRender, Component, HostListener, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Seoserv } from '../../../core/services/seoserv';
 import { SEO_CONTENT } from '../../../core/config/seo-content';
-import { Router, NavigationEnd } from '@angular/router';
- import { LanguageSwitcher } from '../../../shared/language-switcher/language-switcher/language-switcher';
+import { Router, RouterLink } from '@angular/router';
+import { CourseMenu } from '../course-menu';
+import { LanguageSwitcher } from '../../../shared/language-switcher/language-switcher/language-switcher';
 import { ChatWidget } from '../../../layout/chat-widget/chat-widget';
 import { CourseFunnelTracking } from '../course-funnel-tracking';
-import { NgClass, NgStyle } from "../../../../../node_modules/@angular/common/types/_common_module-chunk";
 @Component({
   selector: 'app-ru-course',
-  imports: [LanguageSwitcher, ChatWidget, CourseFunnelTracking],
+  imports: [LanguageSwitcher, ChatWidget, CourseFunnelTracking, RouterLink, CourseMenu],
   templateUrl: './ru-course.html',
   styleUrls: [
-    './ru-course.css',
+    '../course-layout.css',
     '../course-base.css',
     '../course-content.css',
     '../course-pricing.css',
     '../course-shell.css',
-    './ru-course-learning.css',
-    './ru-course-plans.css',
-    './ru-course-closing.css',
+    '../course-learning.css',
+    '../course-plans.css',
+    '../course-closing.css',
   ],
 })
 export class RuCourse implements OnInit {
@@ -27,7 +27,9 @@ export class RuCourse implements OnInit {
 
   readonly groupTelegramUrl =
     'https://t.me/ArapovTrader?text=' +
-    encodeURIComponent('Здравствуйте! Подскажите, пожалуйста, расписание и язык занятий в мини-группе Arapov Education.');
+    encodeURIComponent(
+      'Здравствуйте! Подскажите, пожалуйста, расписание и язык занятий в мини-группе Arapov Education.',
+    );
   readonly individualTelegramUrl =
     'https://t.me/ArapovTrader?text=' +
     encodeURIComponent('Здравствуйте! Хочу обсудить индивидуальное обучение в Arapov Education.');
@@ -36,12 +38,14 @@ export class RuCourse implements OnInit {
     {
       number: '01',
       title: 'Биржа и участники рынка',
-      description: 'Как встречаются покупатели и продавцы, кто подаёт рыночные и лимитные заявки и как они исполняются.',
+      description:
+        'Как встречаются покупатели и продавцы, кто подаёт рыночные и лимитные заявки и как они исполняются.',
     },
     {
       number: '02',
       title: 'Ликвидность, стакан и объём',
-      description: 'Что показывают заявки в стакане и как меняется цена, когда доступной ликвидности не хватает.',
+      description:
+        'Что показывают заявки в стакане и как меняется цена, когда доступной ликвидности не хватает.',
     },
     {
       number: '03',
@@ -51,47 +55,24 @@ export class RuCourse implements OnInit {
     {
       number: '04',
       title: 'Сигналы объёма, входы и ретесты',
-      description: 'Как различать накопление и распределение и пересматривать сценарий по реакции цены на ретесте.',
+      description:
+        'Как различать накопление и распределение и пересматривать сценарий по реакции цены на ретесте.',
     },
     {
       number: '05',
       title: 'Защитный стоп и выход из сделки',
-      description: 'Где ставить защитный стоп относительно уровня и как объём помогает выбрать момент выхода.',
+      description:
+        'Где ставить защитный стоп относительно уровня и как объём помогает выбрать момент выхода.',
     },
     {
       number: '06',
       title: 'Практика на графиках и демосчёте',
-      description: 'Как проверять ретесты на разных таймфреймах и разбирать входы и выходы на учебных примерах.',
+      description:
+        'Как проверять ретесты на разных таймфреймах и разбирать входы и выходы на учебных примерах.',
     },
   ];
 
-  constructor(private router: Router) {
-    afterNextRender(() => {
-      const hash = window.location.hash;
-      if (hash !== '#join' && hash !== '#author' && hash !== '#faq') return;
-
-      const alignSection = async () => {
-        await document.fonts.ready;
-        if (window.location.hash !== hash) return;
-
-        const section = document.getElementById(hash.slice(1));
-        const heading = section?.querySelector('h2');
-        if (!section || !heading) return;
-
-        const { top, bottom } = heading.getBoundingClientRect();
-        if (window.scrollY === 0 || (bottom > 0 && top < window.innerHeight)) {
-          section.scrollIntoView({ behavior: 'instant', block: 'start' });
-        }
-      };
-
-      // The initial fragment scroll can happen before the fonts change the sections above it.
-      if (document.readyState === 'complete') {
-        void alignSection();
-      } else {
-        window.addEventListener('load', alignSection, { once: true });
-      }
-    });
-  }
+  constructor(private readonly router: Router) {}
 
   private seo = inject(Seoserv);
 
@@ -100,10 +81,10 @@ export class RuCourse implements OnInit {
   }
 
   navigateTo(path: string) {
-    this.router.navigate([path]); 
+    this.router.navigate([path]);
   }
 
-   // ===== FAQ =====
+  // ===== FAQ =====
   activeFaqIndex: number | null = null;
 
   faqItems = [
@@ -149,49 +130,7 @@ export class RuCourse implements OnInit {
     },
   ];
 
-toggleFaq(index: number): void {
-  this.activeFaqIndex = this.activeFaqIndex === index ? null : index;
-}
-
-  // ===== Language dropdown =====
-  isLangOpen = false;
-
-  toggleLang(event: Event): void {
-    event.stopPropagation();
-    this.isLangOpen = !this.isLangOpen;
+  toggleFaq(index: number): void {
+    this.activeFaqIndex = this.activeFaqIndex === index ? null : index;
   }
-
-  @HostListener('document:click')
-  closeLang(): void {
-    this.isLangOpen = false;
-  }
-
-  // ===== Burger menu =====
-  isMenuOpen = false;
-
-   toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
-  }
-  scrollTo(event: Event, id: string) {
-    event.preventDefault(); // ← самое важное, чтобы не было перезагрузки
-
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-
-    // Закрываем мобильное меню после клика
-    this.isMenuOpen = false;
-  }
-
-
-
-
-
-
-   
-  
 }

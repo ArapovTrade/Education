@@ -1,6 +1,6 @@
 
 <div class="body">
- <div class="header">
+ <header class="header" courseMenu #menu="courseMenu">
    <div class="wrap nav">
      <div class="logo">
        <img
@@ -15,16 +15,15 @@
          height="80"
          alt="Arapov Education"
          fetchpriority="high"
-         loading="lazy"
        />
      </div>
 
 
-     <nav id="course-navigation" class="nav-links" [class.open]="isMenuOpen">
-       <a href="/en/course-en#about" (click)="scrollTo($event, 'about')">Example</a>
-       <a href="/en/course-en#program" (click)="scrollTo($event, 'program')">Program</a>
-       <a href="/en/course-en#join" (click)="scrollTo($event, 'join')">Pricing</a>
-       <a href="/en/course-en#author" (click)="scrollTo($event, 'author')">About Igor</a>
+     <nav id="course-navigation" class="nav-links" [class.open]="menu.open()">
+       <a [routerLink]="[]" fragment="about" queryParamsHandling="preserve">Example</a>
+       <a [routerLink]="[]" fragment="program" queryParamsHandling="preserve">Program</a>
+       <a [routerLink]="[]" fragment="join" queryParamsHandling="preserve">Pricing</a>
+       <a [routerLink]="[]" fragment="author" queryParamsHandling="preserve">About Igor</a>
      </nav>
      <div class="nav-right">
        <app-language-switcher />
@@ -35,17 +34,17 @@
          type="button"
          aria-label="Menu"
          aria-controls="course-navigation"
-         [attr.aria-expanded]="isMenuOpen"
+         [attr.aria-expanded]="menu.open()"
          class="burger"
-         (click)="toggleMenu()"
-         [class.open]="isMenuOpen"
+         (click)="menu.toggle()"
+         [class.open]="menu.open()"
        ></button>
      </div>
    </div>
- </div>
+ </header>
 
-
- <section class="hero">
+  <main>
+  <section class="hero">
    <div class="wrap">
      <div class="hero-copy">
        <div class="eyebrow">A course by Igor Arapov</div>
@@ -58,10 +57,10 @@
          chart. Try your first trade on a practice account with virtual money.
        </p>
        <div class="hero-cta">
-         <a href="/en/course-en#join" (click)="scrollTo($event, 'join')" class="btn btn-primary"
+         <a [routerLink]="[]" fragment="join" queryParamsHandling="preserve" class="btn btn-primary"
            >Compare plans</a
          >
-         <a href="/en/course-en#program" (click)="scrollTo($event, 'program')" class="btn btn-outline"
+         <a [routerLink]="[]" fragment="program" queryParamsHandling="preserve" class="btn btn-outline"
            >View program</a
          >
        </div>
@@ -76,7 +75,7 @@
  </section>
 
 
- <section id="about" class="course-workshop" aria-labelledby="course-workshop-title">
+ <section tabindex="-1" id="about" class="course-workshop" aria-labelledby="course-workshop-title">
    <div class="wrap">
      <div class="section-head">
        <div class="eyebrow">Chart exercise</div>
@@ -114,7 +113,7 @@
              }
            }
          </div>
-         <a class="workshop-link" href="/en/course-en#program" (click)="scrollTo($event, 'program')">
+         <a class="workshop-link" [routerLink]="[]" fragment="program" queryParamsHandling="preserve">
            Find this in the program <span aria-hidden="true">↓</span>
          </a>
        </div>
@@ -122,7 +121,7 @@
    </div>
  </section>
 
- <section id="program" class="program" aria-labelledby="course-curriculum-title">
+ <section tabindex="-1" id="program" class="program" aria-labelledby="course-curriculum-title">
    <div class="wrap">
      <div class="section-head">
        <h2 id="course-curriculum-title">Recorded course program</h2>
@@ -143,7 +142,7 @@
            </li>
          }
        </ol>
-       <aside class="course-kit" aria-labelledby="course-kit-title">
+       <div class="course-kit" aria-labelledby="course-kit-title">
          <img class="course-kit-art" src="/assets/images/course/guide-training-chart-en.png"
            width="1600" height="600" alt="Support at 100, a break below it at point 1, and a retest from below at point 2." loading="lazy" />
          <div class="course-kit-content">
@@ -173,12 +172,12 @@
              </details>
            </div>
          </dialog>
-       </aside>
+       </div>
      </div>
    </div>
  </section>
 
- <section id="youtube" class="youtube-section">
+ <section tabindex="-1" id="youtube" class="youtube-section">
    <div class="wrap">
      <div class="section-head youtube-head">
        <h2>Free videos by Igor Arapov</h2>
@@ -211,7 +210,7 @@
            } @else {
              <button type="button" class="video-cover" aria-label="Play on YouTube. How to place your first demo trade"
                (click)="activeVideo = 'tmiHem6NOZs'">
-               <img src="/assets/images/course/video-tmiHem6NOZs-en-v2.webp" alt="" loading="lazy" />
+               <img src="/assets/images/course/video-tmiHem6NOZs-en-v2.webp" width="1280" height="720" alt="" loading="lazy" />
                <span class="video-play-icon" aria-hidden="true"></span>
              </button>
            }
@@ -246,7 +245,7 @@
            } @else {
              <button type="button" class="video-cover video-cover--center-play" aria-label="Play on YouTube. How a student took up trading at 73"
                (click)="activeVideo = 'fcRKxFr-EW4'">
-               <img src="/assets/images/course/video-fcRKxFr-EW4-en.webp" alt="" loading="lazy" />
+               <img src="/assets/images/course/video-fcRKxFr-EW4-en.webp" width="1280" height="720" alt="" loading="lazy" />
                <span class="video-play-icon" aria-hidden="true"></span>
              </button>
            }
@@ -283,7 +282,7 @@
            } @else {
              <button type="button" class="video-cover" aria-label="Play on YouTube. How exchanges work: orders, futures, short selling, and trading sessions"
                (click)="activeVideo = 'DkEHZrMlzBg'">
-               <img src="/assets/images/course/video-ZKM7erNi_xA-en.webp" alt="" loading="lazy" />
+               <img src="/assets/images/course/video-ZKM7erNi_xA-en.webp" width="1280" height="720" alt="" loading="lazy" />
                <span class="video-play-icon" aria-hidden="true"></span>
              </button>
            }
@@ -318,7 +317,7 @@
            } @else {
              <button type="button" class="video-cover" aria-label="Play on YouTube. Technical analysis basics: levels, patterns, and false breakouts"
                (click)="activeVideo = 'cwTS-V00I_o'">
-               <img src="/assets/images/course/video-hch9D_3hVrg-en.webp" alt="" loading="lazy" />
+               <img src="/assets/images/course/video-hch9D_3hVrg-en.webp" width="1280" height="720" alt="" loading="lazy" />
                <span class="video-play-icon" aria-hidden="true"></span>
              </button>
            }
@@ -479,7 +478,7 @@
  </section>
 
 
- <section id="author" aria-labelledby="course-author-title">
+ <section tabindex="-1" id="author" aria-labelledby="course-author-title">
    <div class="wrap author-grid author">
      <div class="image-wrapper">
        <div class="author-photo">
@@ -491,8 +490,8 @@
              /assets/images/fajl-38-768x1154.jpg  768w,
              /assets/images/fajl-38.jpg          1000w
            "
-           sizes="(max-width: 1000px) 100vw, 1000px"
-           loading="eager"
+           sizes="(max-width: 760px) 90vw, 420px"
+           width="1000" height="1503" loading="lazy"
            alt="Igor Arapov"
            style="width: 100%; height: 100%; object-fit: cover; object-position: center top"
          />
@@ -645,7 +644,7 @@
  </section>
 
 
- <section id="faq" class="faq" aria-labelledby="course-faq-title">
+ <section tabindex="-1" id="faq" class="faq" aria-labelledby="course-faq-title">
    <div class="wrap">
      <div class="section-head">
        <h2 id="course-faq-title">Frequently asked <span class="accent-teal">questions</span></h2>
@@ -679,7 +678,9 @@
    </div>
  </section>
 
- <footer>
+ </main>
+
+  <footer>
    <div class="wrap">
      <div class="footer-grid">
        <div>
@@ -691,7 +692,7 @@
                /assets/images/ui-kit-arapov-trade-1-1-768x329.png 768w,
                /assets/images/ui-kit-arapov-trade-1-1.png         782w
              "
-             sizes="(max-width: 782px) 100vw, 782px"
+             sizes="186px"
              width="782"
              height="335"
              loading="lazy"
@@ -713,7 +714,7 @@
          </p>
        </div>
        <div class="footer-col">
-         <h4>Links</h4>
+         <h2>Links</h2>
          <ul>
            <li>
 
@@ -739,7 +740,7 @@
          </ul>
        </div>
        <div class="footer-col">
-         <h4>Our projects</h4>
+         <h2>Our projects</h2>
          <ul>
            <li>
              <a href="https://arapovtrade.com/en/freestudying">Free trading education</a>
@@ -748,7 +749,7 @@
          </ul>
        </div>
        <div class="footer-col">
-         <h4>Contact</h4>
+         <h2>Contact</h2>
          <ul>
            <li>
              <a href="mailto:arapov.trade@gmail.com" class="mail-link" aria-label="Email">
@@ -872,5 +873,5 @@
 </div>
 
 
-<app-chat-widget></app-chat-widget>
+<app-chat-widget language="en"></app-chat-widget>
 

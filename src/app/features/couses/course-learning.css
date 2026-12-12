@@ -300,7 +300,7 @@
   }
 }
 
-:host .body #join .course-plan-summary {
+:host .body #join .price-head .course-plan-summary {
   margin: .5rem 0 0;
   color: var(--plan-copy, #d9e8ef);
   font: 600 1rem/1.4 'Nunito Sans', system-ui, sans-serif;

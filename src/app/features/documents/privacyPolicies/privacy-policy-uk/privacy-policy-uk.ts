@@ -1,9 +1,8 @@
-import { Component, HostListener, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { Seoserv } from '../../../../core/services/seoserv';
 import { SEO_CONTENT } from '../../../../core/config/seo-content';
-import { Router, NavigationEnd } from '@angular/router';
- import { LanguageSwitcher } from '../../../../shared/language-switcher/language-switcher/language-switcher';
-
+import { Router } from '@angular/router';
+import { LanguageSwitcher } from '../../../../shared/language-switcher/language-switcher/language-switcher';
 
 @Component({
   selector: 'app-privacy-policy-uk',
@@ -12,7 +11,7 @@ import { Router, NavigationEnd } from '@angular/router';
   styleUrl: './privacy-policy-uk.css',
 })
 export class PrivacyPolicyUk {
-constructor(private router: Router) {}
+  constructor(private router: Router) {}
 
   private seo = inject(Seoserv);
 
@@ -21,41 +20,6 @@ constructor(private router: Router) {}
   }
 
   navigateTo(path: string) {
-    this.router.navigate([path]); 
+    this.router.navigate([path]);
   }
- // ===== Language dropdown =====
-  isLangOpen = false;
-
-  toggleLang(event: Event): void {
-    event.stopPropagation();
-    this.isLangOpen = !this.isLangOpen;
-  }
-
-  @HostListener('document:click')
-  closeLang(): void {
-    this.isLangOpen = false;
-  }
-
-  // ===== Burger menu =====
-  isMenuOpen = false;
-
-   toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
-  }
-  scrollTo(event: Event, id: string) {
-    event.preventDefault(); // ← самое важное, чтобы не было перезагрузки
-
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-
-    // Закрываем мобильное меню после клика
-    this.isMenuOpen = false;
-  }
-
 }
-

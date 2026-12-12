@@ -6,12 +6,10 @@ export interface SeoConfig {
   title: string;
   description: string;
   canonical: string;
-  ogImage: string;
-  ogImageWidth?: number;
-  ogImageHeight?: number;
+  ogImage: { url: string; width: number; height: number };
   locale: string; // ru_RU / en_US / uk_UA
   htmlLang: string; // ru-RU / en-US / uk-UA — для <html lang="">
-  siteName: string; // "Arapov CopyTrade"
+  siteName: string;
   publishedTime?: string; // ISO дата
   modifiedTime?: string;
   readingTime?: string; // "4 минуты"
@@ -41,39 +39,37 @@ export class Seoserv {
 
     // Open Graph
     this.meta.updateTag({ property: 'og:locale', content: config.locale });
-    this.meta.updateTag({ property: 'og:type', content: 'article' });
+    this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:title', content: config.title });
     this.meta.updateTag({ property: 'og:description', content: config.description });
     this.meta.updateTag({ property: 'og:url', content: config.canonical });
     this.meta.updateTag({ property: 'og:site_name', content: config.siteName });
-    this.meta.updateTag({ property: 'og:image', content: config.ogImage });
-    if (config.ogImageWidth) {
-      this.meta.updateTag({ property: 'og:image:width', content: String(config.ogImageWidth) });
-    }
-    if (config.ogImageHeight) {
-      this.meta.updateTag({ property: 'og:image:height', content: String(config.ogImageHeight) });
-    }
-    if (config.publishedTime) {
-      this.meta.updateTag({ property: 'article:published_time', content: config.publishedTime });
-    }
+    this.meta.updateTag({ property: 'og:image', content: config.ogImage.url });
+    this.meta.updateTag({ property: 'og:image:width', content: String(config.ogImage.width) });
+    this.meta.updateTag({ property: 'og:image:height', content: String(config.ogImage.height) });
     if (config.modifiedTime) {
-      this.meta.updateTag({ property: 'article:modified_time', content: config.modifiedTime });
       this.meta.updateTag({ property: 'og:updated_time', content: config.modifiedTime });
+    } else {
+      this.meta.removeTag('property="og:updated_time"');
     }
 
     // Twitter Card
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: config.title });
     this.meta.updateTag({ name: 'twitter:description', content: config.description });
-    this.meta.updateTag({ name: 'twitter:image', content: config.ogImage });
+    this.meta.updateTag({ name: 'twitter:image', content: config.ogImage.url });
     if (config.readingTime) {
       this.meta.updateTag({ name: 'twitter:label1', content: 'Reading Time' });
       this.meta.updateTag({ name: 'twitter:data1', content: config.readingTime });
+    } else {
+      this.meta.removeTag('name="twitter:label1"');
+      this.meta.removeTag('name="twitter:data1"');
     }
 
     this.setLink('canonical', config.canonical);
     this.setAlternates(config.alternates);
 
+    this.doc.getElementById('structured-data')?.remove();
     if (config.jsonLd) {
       this.setJsonLd(config.jsonLd);
     }
@@ -101,9 +97,6 @@ export class Seoserv {
   }
 
   private setJsonLd(data: object): void {
-    // убираем предыдущий, если был (важно при client-side навигации)
-    this.doc.getElementById('structured-data')?.remove();
-
     const script = this.doc.createElement('script');
     script.id = 'structured-data';
     script.type = 'application/ld+json';

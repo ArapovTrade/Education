@@ -1205,7 +1205,7 @@ footer {
      
 }
 
-.footer-col h4 {
+.footer-col h2 {
   font-family: 'Russo One', sans-serif;
   font-size: 18px;
   letter-spacing: 1px;
@@ -1695,7 +1695,7 @@ text-transform: none;
     padding-bottom: 32px;
   }
 
-  .footer-col h4 {
+  .footer-col h2 {
     font-size: 16px;
   }
 
@@ -2026,7 +2026,7 @@ iframe{
   }
 }
 
-/* Palette and layout for the Russian course. */
+/* Shared course palette and layout. */
 :host .body {
   --course-navy: #0c2034;
   --course-white: #f7fafc;
