@@ -43,7 +43,7 @@ export class LanguageSwitcher {
       const menu = this.menu().nativeElement;
       const doc = menu.ownerDocument;
       const closeOutside = (event: Event) => {
-        if (!menu.contains(event.target as Node)) menu.open = false;
+        if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
       };
       const onKey = (event: KeyboardEvent) => {
         if (event.key !== 'Escape' || !menu.open) return;
@@ -51,23 +51,13 @@ export class LanguageSwitcher {
         menu.querySelector('summary')?.focus();
       };
 
-      // Only listen globally while open. The user may have opened it before hydration.
-      let listeners: AbortController | undefined;
-      const onToggle = () => {
-        listeners?.abort();
-        if (!menu.open) return;
-        listeners = new AbortController();
-        const options = { signal: listeners.signal };
-        doc.addEventListener('focusin', closeOutside, options);
-        doc.addEventListener('click', closeOutside, options);
-        doc.addEventListener('keydown', onKey, options);
-      };
-      menu.addEventListener('toggle', onToggle);
-      onToggle();
-      destroyRef.onDestroy(() => {
-        menu.removeEventListener('toggle', onToggle);
-        listeners?.abort();
-      });
+      // The native toggle event can arrive after a quick Escape or outside click.
+      const listeners = new AbortController();
+      const options = { signal: listeners.signal };
+      doc.addEventListener('focusin', closeOutside, options);
+      doc.addEventListener('click', closeOutside, options);
+      doc.addEventListener('keydown', onKey, options);
+      destroyRef.onDestroy(() => listeners.abort());
     });
   }
 }

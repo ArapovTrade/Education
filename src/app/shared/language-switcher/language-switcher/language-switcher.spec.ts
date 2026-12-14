@@ -40,18 +40,14 @@ describe('Language switcher', () => {
     const harness = await RouterTestingHarness.create('/en/legal-info');
     const menu = harness.routeNativeElement!.querySelector('details')!;
     const summary = menu.querySelector('summary')!;
-    const open = () => {
-      menu.open = true;
-      menu.dispatchEvent(new Event('toggle'));
-    };
-
-    open();
+    // Exercise immediate input before the browser dispatches the queued toggle event.
+    menu.open = true;
     document.body.click();
     expect(menu.open).toBe(false);
-    open();
+    menu.open = true;
     document.body.dispatchEvent(new Event('focusin', { bubbles: true }));
     expect(menu.open).toBe(false);
-    open();
+    menu.open = true;
     menu.querySelector('a')!.focus();
     expect(menu.open).toBe(true);
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
