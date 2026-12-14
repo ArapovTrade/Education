@@ -1,0 +1,32 @@
+# Arapov Education
+
+> Igor Arapov’s trading course for beginners. Each course page includes a chart exercise, the recorded course syllabus, video links, study formats, prices, an author profile and answers to common questions.
+
+## Course
+
+- [Навчання трейдингу з нуля](https://arapov.education/course-ua)
+- [Обучение трейдингу с нуля](https://arapov.education/ru/course)
+- [Trading for Beginners](https://arapov.education/en/course-en)
+
+Section links on each page use `#about` for the example, `#program` for the syllabus, `#youtube` for videos, `#join` for plans, `#author` for the instructor and `#faq` for questions.
+
+## Українською
+
+- [Відомості про виконавця](https://arapov.education/legal-info-ua)
+- [Публічна оферта](https://arapov.education/public-agreement-ua)
+- [Застереження про ризики](https://arapov.education/disclaimer-ua)
+- [Політика конфіденційності](https://arapov.education/privacy-policy-ua)
+
+## На русском
+
+- [Сведения об исполнителе](https://arapov.education/ru/legal-info)
+- [Публичная оферта](https://arapov.education/ru/public-agreement)
+- [Предупреждение о рисках](https://arapov.education/ru/disclaimer-ru)
+- [Политика конфиденциальности](https://arapov.education/ru/privacy-policy)
+
+## English
+
+- [Provider information](https://arapov.education/en/legal-info)
+- [Public agreement](https://arapov.education/en/public-agreement-en)
+- [Risk disclaimer](https://arapov.education/en/disclaimer-en)
+- [Privacy policy](https://arapov.education/en/privacy-policy-en)

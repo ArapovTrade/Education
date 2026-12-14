@@ -6,7 +6,7 @@ const OG_IMAGE = {
   width: 782,
   height: 359,
 };
-const COURSE_MODIFIED = '2026-12-11T18:33:07+02:00';
+const COURSE_MODIFIED = '2026-12-14T11:03:00+02:00';
 const SITE_NAME = 'Arapov Education';
 
 // ---------- Курс (лендинг) ----------
@@ -33,14 +33,6 @@ const courseRu: SeoConfig = {
     { hreflang: 'uk', href: `${BASE_URL}/course-ua` },
     { hreflang: 'x-default', href: `${BASE_URL}/course-ua` },
   ],
-  jsonLd: buildCourseJsonLd({
-    url: `${BASE_URL}/ru/course`,
-    headline: courseRuMetadata.title,
-    description: courseRuMetadata.description,
-    inLanguage: 'ru-RU',
-    published: '2025-10-05T23:07:46+00:00',
-    modified: COURSE_MODIFIED,
-  }),
 };
 
 const courseEnMetadata = {
@@ -65,14 +57,6 @@ const courseEn: SeoConfig = {
     { hreflang: 'uk', href: `${BASE_URL}/course-ua` },
     { hreflang: 'x-default', href: `${BASE_URL}/course-ua` },
   ],
-  jsonLd: buildCourseJsonLd({
-    url: `${BASE_URL}/en/course-en`,
-    headline: courseEnMetadata.title,
-    description: courseEnMetadata.description,
-    inLanguage: 'en-US',
-    published: '2025-10-07T23:19:47+00:00',
-    modified: COURSE_MODIFIED,
-  }),
 };
 
 
@@ -98,14 +82,6 @@ const courseUa: SeoConfig = {
     { hreflang: 'uk', href: `${BASE_URL}/course-ua` },
     { hreflang: 'x-default', href: `${BASE_URL}/course-ua` },
   ],
-  jsonLd: buildCourseJsonLd({
-    url: `${BASE_URL}/course-ua`,
-    headline: courseUaMetadata.title,
-    description: courseUaMetadata.description,
-    inLanguage: 'uk-UA',
-    published: '2025-10-16T15:57:17+00:00',
-    modified: COURSE_MODIFIED,
-  }),
 };
 
 // ---------- Privacy Policy ----------
@@ -368,19 +344,14 @@ export const SEO_CONTENT = {
 
 // ---------- Хелпер для JSON-LD (страница курса) ----------
 
-function buildCourseJsonLd(params: {
-  url: string;
-  headline: string;
-  description: string;
-  inLanguage: string;
-  published: string;
-  modified: string;
-}) {
+export function courseSeo(
+  locale: keyof typeof SEO_CONTENT.course,
+  lessons: readonly { title: string; description: string }[],
+): SeoConfig {
+  const course = SEO_CONTENT.course[locale];
   const organizationId = `${BASE_URL}/#organization`;
   const websiteId = `${BASE_URL}/#website`;
-
-
-  return {
+  const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
@@ -392,7 +363,7 @@ function buildCourseJsonLd(params: {
           '@id': `${BASE_URL}/#logo`,
           url: `${BASE_URL}/assets/images/favicon.png`,
           caption: SITE_NAME,
-          inLanguage: params.inLanguage,
+          inLanguage: course.htmlLang,
         },
       },
       {
@@ -401,32 +372,38 @@ function buildCourseJsonLd(params: {
         url: BASE_URL,
         name: SITE_NAME,
         publisher: { '@id': organizationId },
-        inLanguage: params.inLanguage,
+        inLanguage: course.htmlLang,
       },
       {
         '@type': 'WebPage',
-        '@id': `${params.url}#webpage`,
-        url: params.url,
-        name: params.headline,
-        datePublished: params.published,
-        dateModified: params.modified,
+        '@id': `${course.canonical}#webpage`,
+        url: course.canonical,
+        name: course.title,
+        datePublished: course.publishedTime,
+        dateModified: course.modifiedTime,
         isPartOf: { '@id': websiteId },
-        inLanguage: params.inLanguage,
+        inLanguage: course.htmlLang,
       },
       {
         '@type': 'Course',
-        '@id': `${params.url}#course`,
-        url: params.url,
+        '@id': `${course.canonical}#course`,
+        url: course.canonical,
         provider: { '@id': organizationId },
-        name: params.headline,
-        description: params.description,
-        datePublished: params.published,
-        dateModified: params.modified,
+        name: course.title,
+        description: course.description,
+        syllabusSections: lessons.map(({ title, description }) => ({
+          '@type': 'Syllabus',
+          name: title,
+          description,
+        })),
+        datePublished: course.publishedTime,
+        dateModified: course.modifiedTime,
         publisher: { '@id': organizationId },
-        isPartOf: { '@id': `${params.url}#webpage` },
-        mainEntityOfPage: { '@id': `${params.url}#webpage` },
-        inLanguage: params.inLanguage,
+        isPartOf: { '@id': `${course.canonical}#webpage` },
+        mainEntityOfPage: { '@id': `${course.canonical}#webpage` },
+        inLanguage: course.htmlLang,
       },
     ],
   };
+  return { ...course, jsonLd };
 }

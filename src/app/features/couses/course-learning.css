@@ -67,7 +67,22 @@
   gap: 8px;
 }
 
-:host .body .workshop-options button {
+:host .body .workshop-options input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+
+:host .body .workshop-options input:focus-visible + label {
+  outline: 3px solid var(--course-white);
+  outline-offset: 3px;
+}
+
+:host .body .workshop-options label {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
   min-height: 44px;
   padding: 9px 13px;
   border: 1px solid var(--course-turquoise);
@@ -79,14 +94,21 @@
   cursor: pointer;
 }
 
-:host .body .workshop-options button:hover {
+:host .body .workshop-options label:hover {
   background: #194558;
 }
 
-:host .body .workshop-options button[aria-pressed="true"] {
+:host .body .workshop-options input:checked + label {
   border-color: var(--course-gold);
   background: var(--course-gold);
   color: var(--course-navy);
+}
+
+/* Both answers are in the initial HTML. Older engines can show both. */
+:host .body .workshop-options:has(input:checked) + .workshop-result #answer-prompt,
+:host .body .workshop-options:not(:has(#choose-breakout:checked)) + .workshop-result #answer-breakout,
+:host .body .workshop-options:not(:has(#choose-retest:checked)) + .workshop-result #answer-retest {
+  display: none;
 }
 
 :host .body .workshop-result {

@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { Seoserv } from '../../../core/services/seoserv';
-import { SEO_CONTENT } from '../../../core/config/seo-content';
-import { Router, RouterLink } from '@angular/router';
+import { courseSeo } from '../../../core/config/seo-content';
+import { RouterLink } from '@angular/router';
 import { CourseMenu } from '../course-menu';
 import { LanguageSwitcher } from '../../../shared/language-switcher/language-switcher/language-switcher';
 import { ChatWidget } from '../../../layout/chat-widget/chat-widget';
@@ -23,7 +23,6 @@ import { CourseFunnelTracking } from '../course-funnel-tracking';
 })
 export class RuCourse implements OnInit {
   activeVideo: string | null = null;
-  chartChoice: 'breakout' | 'retest' | null = null;
 
   readonly groupTelegramUrl =
     'https://t.me/ArapovTrader?text=' +
@@ -72,20 +71,13 @@ export class RuCourse implements OnInit {
     },
   ];
 
-  constructor(private readonly router: Router) {}
-
   private seo = inject(Seoserv);
 
   ngOnInit(): void {
-    this.seo.set(SEO_CONTENT.course.ru);
-  }
-
-  navigateTo(path: string) {
-    this.router.navigate([path]);
+    this.seo.set(courseSeo('ru', this.recordedLessons));
   }
 
   // ===== FAQ =====
-  activeFaqIndex: number | null = null;
 
   faqItems = [
     {
@@ -129,8 +121,4 @@ export class RuCourse implements OnInit {
         'Напишите команде в Telegram @ArapovTrader. Там можно уточнить состав курса, язык занятий, расписание и порядок получения доступа.',
     },
   ];
-
-  toggleFaq(index: number): void {
-    this.activeFaqIndex = this.activeFaqIndex === index ? null : index;
-  }
 }

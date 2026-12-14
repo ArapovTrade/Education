@@ -9,11 +9,11 @@
             /assets/images/ui-kit-arapov-trade-2-768x353.png 768w,
             /assets/images/ui-kit-arapov-trade-2.png         782w
           "
-          sizes="174px"
+          sizes="clamp(132px, 13vw, 166px)"
           width="174"
           height="80"
           alt="Курс із трейдингу з наставником"
-          fetchpriority="high"
+          fetchpriority="low"
         />
       </div>
 
@@ -66,6 +66,13 @@
         <div class="course-portrait">
           <img
             src="/assets/images/course/igor-at-laptop-retouched.jpg"
+            srcset="
+              /assets/images/course/responsive/igor-at-laptop-retouched-640.webp 640w,
+              /assets/images/course/responsive/igor-at-laptop-retouched-960.webp 960w,
+              /assets/images/course/responsive/igor-at-laptop-retouched-1280.webp 1280w,
+              /assets/images/course/igor-at-laptop-retouched.jpg 1536w
+            "
+            sizes="(max-width: 500px) calc(100vw - 52px), (max-width: 767px) min(92vw - 12px, 468px), (max-width: 1149px) 41vw, min(46vw, 585px)"
             width="1536"
             height="1022"
             alt="Ігор Арапов за ноутбуком"
@@ -92,6 +99,13 @@
         <figure id="course-example" class="course-example">
           <img
             src="/assets/images/course/breakout-retest-uk-pair.webp"
+            srcset="
+              /assets/images/course/responsive/breakout-retest-uk-pair-640.webp 640w,
+              /assets/images/course/responsive/breakout-retest-uk-pair-960.webp 960w,
+              /assets/images/course/responsive/breakout-retest-uk-pair-1440.webp 1440w,
+              /assets/images/course/breakout-retest-uk-pair.webp 2400w
+            "
+            sizes="auto, (max-width: 900px) 89vw, min(51vw, 644px)"
             width="2400"
             height="1200"
             alt="Ліворуч пробій угору й повернення до підтримки. Праворуч пробій униз і повернення до опору."
@@ -104,42 +118,16 @@
 
         <div class="workshop-question">
           <h3 id="workshop-question-title">Що перевірите спочатку?</h3>
-          <div class="workshop-options" role="group" aria-labelledby="workshop-question-title">
-            <button
-              type="button"
-              [attr.aria-pressed]="chartChoice === 'breakout'"
-              (click)="chartChoice = 'breakout'"
-            >
-              Сам пробій
-            </button>
-            <button
-              type="button"
-              [attr.aria-pressed]="chartChoice === 'retest'"
-              (click)="chartChoice = 'retest'"
-            >
-              Повернення до рівня
-            </button>
+          <div class="workshop-options" role="radiogroup" aria-labelledby="workshop-question-title">
+            <input type="radio" name="chart-choice" id="choose-breakout" aria-controls="answer-breakout" />
+            <label for="choose-breakout">Сам пробій</label>
+            <input type="radio" name="chart-choice" id="choose-retest" aria-controls="answer-retest" />
+            <label for="choose-retest">Повернення до рівня</label>
           </div>
           <div class="workshop-result" aria-live="polite" aria-atomic="true">
-            @switch (chartChoice) {
-              @case ('breakout') {
-                <p>
-                  <strong>Пробій показує, що ціна вийшла із зони.</strong> Перевірте, чи вона
-                  втрималася за її межами. Якщо ціна одразу повернулася до діапазону, підстав для
-                  входу на пробої менше.
-                </p>
-              }
-              @case ('retest') {
-                <p>
-                  <strong>Коли ціна повертається, подивіться на її реакцію біля зони.</strong>
-                  Утримання рівня й повернення до діапазону - різні сценарії. Порівняйте обсяг на
-                  пробої й під час повернення.
-                </p>
-              }
-              @default {
-                <p>Оберіть, із чого почнете розбір, і подивіться, що цей крок допомагає оцінити.</p>
-              }
-            }
+            <p id="answer-breakout"><strong>Пробій показує, що ціна вийшла із зони.</strong> Перевірте, чи вона втрималася за її межами. Якщо ціна одразу повернулася до діапазону, підстав для входу на пробої менше.</p>
+            <p id="answer-retest"><strong>Коли ціна повертається, подивіться на її реакцію біля зони.</strong> Утримання рівня й повернення до діапазону - різні сценарії. Порівняйте обсяг на пробої й під час повернення.</p>
+            <p id="answer-prompt">Оберіть, із чого почнете розбір, і подивіться, що цей крок допомагає оцінити.</p>
           </div>
           <a class="workshop-link" [routerLink]="[]" fragment="program" queryParamsHandling="preserve">
             Де це в програмі <span aria-hidden="true">↓</span>
@@ -173,7 +161,14 @@
           }
         </ol>
         <div class="course-kit" aria-labelledby="course-kit-title">
-          <img class="course-kit-art" src="/assets/images/course/guide-training-chart-uk.png"
+          <img class="course-kit-art"
+            src="/assets/images/course/guide-training-chart-uk.png"
+            srcset="
+              /assets/images/course/responsive/guide-training-chart-uk-640.webp 640w,
+              /assets/images/course/responsive/guide-training-chart-uk-960.webp 960w,
+              /assets/images/course/guide-training-chart-uk.png 1600w
+            "
+            sizes="auto, (max-width: 650px) 90vw, min(42vw, 560px)"
             width="1600" height="600" alt="Рівень 100, пробій у точці 1 і повернення до рівня знизу в точці 2." loading="lazy" />
           <div class="course-kit-content">
             <h3 id="course-kit-title">Як працювати з посібником</h3>
@@ -182,12 +177,12 @@
               type="button"
               class="course-kit-open"
               aria-haspopup="dialog"
-              (click)="guideExample.showModal()"
+              commandfor="guide-example" command="show-modal" (click)="$event.preventDefault(); guideExample.showModal()"
             >
               Відкрити навчальний приклад
             </button>
           </div>
-          <dialog #guideExample class="course-kit-dialog" aria-labelledby="course-kit-dialog-title">
+          <dialog id="guide-example" #guideExample class="course-kit-dialog" aria-labelledby="course-kit-dialog-title">
             <form method="dialog" class="course-kit-dialog-header">
               <h3 id="course-kit-dialog-title">Навчальний приклад на умовних даних</h3>
               <button type="submit" class="course-kit-close" autofocus>Закрити</button>
@@ -237,19 +232,25 @@
                 allowfullscreen
               ></iframe>
             } @else {
-              <button
-                type="button"
+              <a
+                href="https://youtu.be/tmiHem6NOZs"
                 class="video-cover"
                 aria-label="Відтворити на YouTube. Як провести першу угоду на навчальному рахунку"
-                (click)="activeVideo = 'tmiHem6NOZs'"
+                (click)="$event.preventDefault(); activeVideo = 'tmiHem6NOZs'"
               >
                 <img
                   src="/assets/images/course/video-tmiHem6NOZs-uk-v2.webp"
+                  srcset="
+                    /assets/images/course/responsive/video-tmiHem6NOZs-uk-v2-672.webp 672w,
+                    /assets/images/course/responsive/video-tmiHem6NOZs-uk-v2-960.webp 960w,
+                    /assets/images/course/video-tmiHem6NOZs-uk-v2.webp 1280w
+                  "
+                  sizes="auto, (max-width: 650px) 92vw, (max-width: 1059px) 45vw, min(22vw, 322px)"
                   width="1280" height="720" alt=""
                   loading="lazy"
                 />
                 <span class="video-play-icon" aria-hidden="true"></span>
-              </button>
+              </a>
             }
           </div>
           <div class="video-meta">
@@ -284,15 +285,23 @@
                 allowfullscreen
               ></iframe>
             } @else {
-              <button
-                type="button"
+              <a
+                href="https://youtu.be/fcRKxFr-EW4"
                 class="video-cover video-cover--center-play"
                 aria-label="Відтворити на YouTube. Як учень почав вивчати трейдинг у 73 роки"
-                (click)="activeVideo = 'fcRKxFr-EW4'"
+                (click)="$event.preventDefault(); activeVideo = 'fcRKxFr-EW4'"
               >
-                <img src="/assets/images/course/video-fcRKxFr-EW4-uk.webp" width="1280" height="720" alt="" loading="lazy" />
+                <img
+                  src="/assets/images/course/video-fcRKxFr-EW4-uk.webp"
+                  srcset="
+                    /assets/images/course/responsive/video-fcRKxFr-EW4-uk-672.webp 672w,
+                    /assets/images/course/responsive/video-fcRKxFr-EW4-uk-960.webp 960w,
+                    /assets/images/course/video-fcRKxFr-EW4-uk.webp 1280w
+                  "
+                  sizes="auto, (max-width: 650px) 92vw, (max-width: 1059px) 45vw, min(22vw, 322px)"
+                  width="1280" height="720" alt="" loading="lazy" />
                 <span class="video-play-icon" aria-hidden="true"></span>
-              </button>
+              </a>
             }
           </div>
 
@@ -328,15 +337,23 @@
                 allowfullscreen
               ></iframe>
             } @else {
-              <button
-                type="button"
+              <a
+                href="https://www.youtube.com/watch?v=DkEHZrMlzBg&amp;t=39s"
                 class="video-cover"
                 aria-label="Відтворити на YouTube. Як працює біржа. Заявки, ф’ючерси, короткі позиції й торгові сесії"
-                (click)="activeVideo = 'DkEHZrMlzBg'"
+                (click)="$event.preventDefault(); activeVideo = 'DkEHZrMlzBg'"
               >
-                <img src="/assets/images/course/video-ZKM7erNi_xA-uk.webp" width="1280" height="720" alt="" loading="lazy" />
+                <img
+                  src="/assets/images/course/video-ZKM7erNi_xA-uk.webp"
+                  srcset="
+                    /assets/images/course/responsive/video-ZKM7erNi_xA-uk-672.webp 672w,
+                    /assets/images/course/responsive/video-ZKM7erNi_xA-uk-960.webp 960w,
+                    /assets/images/course/video-ZKM7erNi_xA-uk.webp 1280w
+                  "
+                  sizes="auto, (max-width: 650px) 92vw, (max-width: 1059px) 45vw, min(22vw, 322px)"
+                  width="1280" height="720" alt="" loading="lazy" />
                 <span class="video-play-icon" aria-hidden="true"></span>
-              </button>
+              </a>
             }
           </div>
           <div class="video-meta">
@@ -371,15 +388,23 @@
                 allowfullscreen
               ></iframe>
             } @else {
-              <button
-                type="button"
+              <a
+                href="https://www.youtube.com/watch?v=cwTS-V00I_o"
                 class="video-cover"
                 aria-label="Відтворити на YouTube. Технічний аналіз із нуля. Рівні, патерни й хибний пробій"
-                (click)="activeVideo = 'cwTS-V00I_o'"
+                (click)="$event.preventDefault(); activeVideo = 'cwTS-V00I_o'"
               >
-                <img src="/assets/images/course/video-hch9D_3hVrg-uk.webp" width="1280" height="720" alt="" loading="lazy" />
+                <img
+                  src="/assets/images/course/video-hch9D_3hVrg-uk.webp"
+                  srcset="
+                    /assets/images/course/responsive/video-hch9D_3hVrg-uk-672.webp 672w,
+                    /assets/images/course/responsive/video-hch9D_3hVrg-uk-960.webp 960w,
+                    /assets/images/course/video-hch9D_3hVrg-uk.webp 1280w
+                  "
+                  sizes="auto, (max-width: 650px) 92vw, (max-width: 1059px) 45vw, min(22vw, 322px)"
+                  width="1280" height="720" alt="" loading="lazy" />
                 <span class="video-play-icon" aria-hidden="true"></span>
-              </button>
+              </a>
             }
           </div>
           <div class="video-meta">
@@ -549,12 +574,11 @@
           <img
             src="/assets/images/fajl-38.jpg"
             srcset="
-              /assets/images/fajl-38-200x300.jpg   200w,
-              /assets/images/fajl-38-681x1024.jpg  681w,
-              /assets/images/fajl-38-768x1154.jpg  768w,
-              /assets/images/fajl-38.jpg          1000w
+              /assets/images/course/responsive/fajl-38-480.webp 480w,
+              /assets/images/course/responsive/fajl-38-720.webp 720w,
+              /assets/images/course/responsive/fajl-38-1000.webp 1000w
             "
-            sizes="(max-width: 760px) 90vw, 420px"
+            sizes="auto, (max-width: 760px) 90vw, 420px"
             width="1000" height="1503" loading="lazy"
             alt="Ігор Арапов"
             style="width: 100%; height: 100%; object-fit: cover; object-position: center top"
@@ -707,23 +731,16 @@
       </div>
 
       <div class="faq-list">
-        @for (item of faqItems; track $index; let i = $index) {
-          <div class="faq-item" [class.active]="activeFaqIndex === i">
-            <button
-              class="faq-q"
-              type="button"
-              (click)="toggleFaq(i)"
-              [attr.aria-expanded]="activeFaqIndex === i"
-              [attr.aria-controls]="'course-faq-' + i"
-            >
+        @for (item of faqItems; track item.question) {
+          <details class="faq-item" name="course-faq">
+            <summary class="faq-q">
               <span>{{ item.question }}</span>
               <span class="chev" aria-hidden="true"></span>
-            </button>
-
-            <div class="faq-a" [id]="'course-faq-' + i" [hidden]="activeFaqIndex !== i">
+            </summary>
+            <div class="faq-a">
               <p>{{ item.answer }}</p>
             </div>
-          </div>
+          </details>
         }
       </div>
 
@@ -758,7 +775,7 @@
                 /assets/images/ui-kit-arapov-trade-1-1-768x329.png 768w,
                 /assets/images/ui-kit-arapov-trade-1-1.png         782w
               "
-              sizes="186px"
+              sizes="auto, 186px"
               width="782"
               height="335"
               loading="lazy"
@@ -784,22 +801,19 @@
           <ul>
             <li>
               <a
-                href="/public-agreement-ua"
-                (click)="$event.preventDefault(); navigateTo('public-agreement-ua')"
+                routerLink="/public-agreement-ua"
                 >Договір публічної оферти</a
               >
             </li>
             <li>
               <a
-                href="/privacy-policy-ua"
-                (click)="$event.preventDefault(); navigateTo('privacy-policy-ua')"
+                routerLink="/privacy-policy-ua"
                 >Політика конфіденційності</a
               >
             </li>
             <li>
               <a
-                href="/disclaimer-ua"
-                (click)="$event.preventDefault(); navigateTo('disclaimer-ua')"
+                routerLink="/disclaimer-ua"
                 >Відмова від відповідальності</a
               >
             </li>
@@ -892,7 +906,7 @@
             </a>
 
             <a
-              href="https://www.linkedin.com/in/arapovtrade"
+              href="https://www.linkedin.com/in/igor-arapov/"
               aria-label="LinkedIn"
               target="_blank"
               rel="noopener"
@@ -910,7 +924,7 @@
             </a>
 
             <a
-              href="https://www.facebook.com/ArapovTrade/"
+              href="https://www.facebook.com/igorarapov75/"
               aria-label="Facebook"
               target="_blank"
               rel="noopener"

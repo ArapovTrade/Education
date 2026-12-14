@@ -406,7 +406,7 @@
 }
 
 .body .faq .faq-q:hover,
-.body .faq .faq-item.active .faq-q {
+.body .faq .faq-item[open] .faq-q {
   background: linear-gradient(120deg, #eef7f9, #edf7f3);
   color: var(--ed-brand);
 }

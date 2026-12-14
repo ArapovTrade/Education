@@ -13,6 +13,11 @@
   border: none;
   cursor: pointer;
   padding: 0;
+  list-style: none;
+}
+
+.lang-switcher__toggle::-webkit-details-marker {
+  display: none;
 }
 
 .lang-switcher__code {
@@ -38,7 +43,7 @@
   transition: transform 0.2s ease;
 }
 
-.lang-switcher--open {
+.lang-switcher[open] {
   --rotate: 180deg;
 }
 
@@ -58,10 +63,6 @@
   background: var(--lang-switcher-bg, #fff);
   border-radius: 6px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-}
-
-.lang-switcher__list[hidden] {
-  display: none;
 }
 
 .lang-switcher__toggle:focus-visible,

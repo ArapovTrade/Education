@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { Seoserv } from '../../../core/services/seoserv';
-import { SEO_CONTENT } from '../../../core/config/seo-content';
-import { Router, RouterLink } from '@angular/router';
+import { courseSeo } from '../../../core/config/seo-content';
+import { RouterLink } from '@angular/router';
 import { CourseMenu } from '../course-menu';
 import { LanguageSwitcher } from '../../../shared/language-switcher/language-switcher/language-switcher';
 import { ChatWidget } from '../../../layout/chat-widget/chat-widget';
@@ -24,7 +24,6 @@ import { CourseFunnelTracking } from '../course-funnel-tracking';
 })
 export class EnCourse implements OnInit {
   activeVideo: string | null = null;
-  chartChoice: 'breakout' | 'retest' | null = null;
 
   readonly groupTelegramUrl =
     'https://t.me/ArapovTrader?text=' +
@@ -74,18 +73,11 @@ export class EnCourse implements OnInit {
     },
   ];
 
-  constructor(private router: Router) {}
   private seo = inject(Seoserv);
 
   ngOnInit(): void {
-    this.seo.set(SEO_CONTENT.course.en);
+    this.seo.set(courseSeo('en', this.recordedLessons));
   }
-
-  navigateTo(path: string) {
-    this.router.navigate([path]);
-  }
-
-  activeFaqIndex: number | null = null;
 
   readonly faqItems = [
     {
@@ -129,8 +121,4 @@ export class EnCourse implements OnInit {
         'Message the team on Telegram at @ArapovTrader. You can ask what’s included, which languages are available, when lessons take place, or how you’ll get access.',
     },
   ];
-
-  toggleFaq(index: number): void {
-    this.activeFaqIndex = this.activeFaqIndex === index ? null : index;
-  }
 }

@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { CourseMenu } from '../course-menu';
-import { SEO_CONTENT } from '../../../core/config/seo-content';
+import { courseSeo } from '../../../core/config/seo-content';
 import { Seoserv } from '../../../core/services/seoserv';
 import { ChatWidget } from '../../../layout/chat-widget/chat-widget';
 import { CourseFunnelTracking } from '../course-funnel-tracking';
@@ -26,7 +26,6 @@ export class UkCourse implements OnInit {
   private readonly seo = inject(Seoserv);
 
   activeVideo: string | null = null;
-  chartChoice: 'breakout' | 'retest' | null = null;
 
   readonly groupTelegramUrl =
     'https://t.me/ArapovTrader?text=' +
@@ -36,7 +35,6 @@ export class UkCourse implements OnInit {
   readonly individualTelegramUrl =
     'https://t.me/ArapovTrader?text=' +
     encodeURIComponent('Вітаю! Хочу обговорити індивідуальне навчання в Arapov Education.');
-  activeFaqIndex: number | null = null;
 
   readonly recordedLessons = [
     {
@@ -120,17 +118,7 @@ export class UkCourse implements OnInit {
     },
   ];
 
-  constructor(private readonly router: Router) {}
-
   ngOnInit(): void {
-    this.seo.set(SEO_CONTENT.course.ua);
-  }
-
-  navigateTo(path: string): void {
-    void this.router.navigate([path]);
-  }
-
-  toggleFaq(index: number): void {
-    this.activeFaqIndex = this.activeFaqIndex === index ? null : index;
+    this.seo.set(courseSeo('ua', this.recordedLessons));
   }
 }

@@ -21,6 +21,13 @@ describe('Published pages', () => {
           await harness.navigateByUrl(landing.pathname);
           const root = harness.routeNativeElement!;
           expect(root.querySelectorAll('main h1')).toHaveLength(1);
+          expect(root.querySelectorAll('details.faq-item > summary')).toHaveLength(8);
+          expect(root.querySelectorAll('.faq-a p')).toHaveLength(8);
+          expect(root.querySelectorAll('.workshop-result p strong')).toHaveLength(2);
+          expect(root.querySelectorAll('a.video-cover[href]')).toHaveLength(4);
+          expect(root.querySelector('iframe')).toBeNull();
+          expect(root.querySelector('.course-portrait img[srcset][sizes][fetchpriority="high"]')).toBeTruthy();
+          expect(root.querySelectorAll('.video-cover img[srcset][loading="lazy"]')).toHaveLength(4);
           expect(
             root.querySelectorAll('a[href^="https://secure.wayforpay.com/button/"]'),
           ).toHaveLength(3);
@@ -34,14 +41,25 @@ describe('Published pages', () => {
             expect(root.querySelector(a.hash)).toBeTruthy();
           }
           const schema = document.getElementById('structured-data')!;
+          const lessons = Array.from(root.querySelectorAll('.curriculum-lesson'), (lesson) => ({
+            '@type': 'Syllabus',
+            name: lesson.querySelector('summary span:nth-child(2)')!.textContent!.trim(),
+            description: lesson.querySelector('p')!.textContent!.trim(),
+          }));
+          expect(lessons).toHaveLength(6);
           expect(JSON.parse(schema.textContent!)['@graph']).toContainEqual(
-            expect.objectContaining({ '@type': 'Course', url: course.canonical }),
+            expect.objectContaining({
+              '@type': 'Course',
+              url: course.canonical,
+              syllabusSections: lessons,
+            }),
           );
           const doc = SEO_CONTENT[group][locale];
           await harness.navigateByUrl(new URL(doc.canonical).pathname);
           const page = harness.routeNativeElement!;
           expect(page.querySelectorAll('main h1')).toHaveLength(1);
-          expect(page.querySelector<HTMLElement>('#language-options')?.hidden).toBe(true);
+          expect(page.querySelector<HTMLDetailsElement>('app-language-switcher details')?.open).toBe(false);
+          expect(page.querySelectorAll('#language-options a[href]')).toHaveLength(2);
           expect(document.getElementById('structured-data')).toBeNull();
           expect(document.documentElement.lang).toBe(doc.htmlLang);
           expect(document.title).toBe(doc.title);

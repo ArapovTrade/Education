@@ -1,15 +1,13 @@
-import { Component, ElementRef, HostListener, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, viewChild } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
-type LangCode = 'ru' | 'en' | 'ua';
+const LANGUAGES = [
+  { code: 'ru', tag: 'ru', label: 'RU', name: 'Язык' },
+  { code: 'en', tag: 'en', label: 'EN', name: 'Language' },
+  { code: 'ua', tag: 'uk', label: 'UA', name: 'Мова' },
+] as const;
 
-// Один "смысловой" маршрут — набор его вариантов на каждом языке.
-// Чтобы добавить новую переводимую страницу, просто добавь сюда ещё одну строку.
-interface PageRouteGroup {
-  ru: string;
-  en: string;
-  ua: string;
-}
+type PageRouteGroup = Record<(typeof LANGUAGES)[number]['code'], string>;
 
 const PAGE_GROUPS: PageRouteGroup[] = [
   { ru: 'ru/course', en: 'en/course-en', ua: 'course-ua' },
@@ -19,88 +17,57 @@ const PAGE_GROUPS: PageRouteGroup[] = [
   { ru: 'ru/legal-info', en: 'en/legal-info', ua: 'legal-info-ua' },
 ];
 
-const LANG_LABELS: Record<LangCode, string> = {
-  ru: 'RU',
-  en: 'EN',
-  ua: 'UA',
-};
-
-const DEFAULT_GROUP = PAGE_GROUPS[0]; // курс — фолбэк, если текущий путь не найден ни в одной группе
-
-interface LangOption {
-  code: LangCode;
-  label: string;
-  route: string;
-}
 @Component({
   selector: 'app-language-switcher',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './language-switcher.html',
   styleUrl: './language-switcher.css',
 })
 export class LanguageSwitcher {
-  private elementRef = inject(ElementRef);
-  private router = inject(Router);
+  // Each translation has its own static route, even when the page component is shared.
+  private readonly path = inject(ActivatedRoute).snapshot.routeConfig?.path ?? '';
+  private readonly group =
+    PAGE_GROUPS.find((page) => Object.values(page).includes(this.path)) ?? PAGE_GROUPS[0];
+  protected readonly current =
+    LANGUAGES.find((lang) => this.group[lang.code] === this.path) ?? LANGUAGES[0];
+  protected readonly alternatives = LANGUAGES.filter((lang) => lang !== this.current).map((lang) => ({
+    ...lang,
+    route: '/' + this.group[lang.code],
+  }));
 
-  isOpen = signal(false);
-  get label(): string {
-    return { en: 'Language', ru: 'Язык', ua: 'Мова' }[this.currentLang.code];
-  }
+  private readonly menu = viewChild.required<ElementRef<HTMLDetailsElement>>('menu');
 
-  // Находим группу маршрутов, к которой относится ТЕКУЩИЙ URL —
-  // сравниваем без ведущего слэша, чтобы не зависеть от его наличия.
-  private get currentGroup(): PageRouteGroup {
-    const currentPath = this.router.url.replace(/^\//, '').split(/[?#]/)[0];
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const menu = this.menu().nativeElement;
+      const doc = menu.ownerDocument;
+      const closeOutside = (event: Event) => {
+        if (!menu.contains(event.target as Node)) menu.open = false;
+      };
+      const onKey = (event: KeyboardEvent) => {
+        if (event.key !== 'Escape' || !menu.open) return;
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      };
 
-    const found = PAGE_GROUPS.find((group) =>
-      (Object.values(group) as string[]).some((route) => currentPath.startsWith(route)),
-    );
-
-    return found ?? DEFAULT_GROUP;
-  }
-
-  // Список языков строится динамически из currentGroup — не хардкодится
-  get languages(): LangOption[] {
-    const group = this.currentGroup;
-    return (Object.keys(group) as LangCode[]).map((code) => ({
-      code,
-      label: LANG_LABELS[code],
-      route: '/' + group[code],
-    }));
-  }
-
-  // Текущий язык — определяем по тому, какой из route в currentGroup совпал с URL
-  get currentLang(): LangOption {
-    const currentPath = this.router.url.replace(/^\//, '').split(/[?#]/)[0];
-    const group = this.currentGroup;
-
-    const code =
-      (Object.keys(group) as LangCode[]).find((c) => currentPath.startsWith(group[c])) ?? 'ru';
-
-    return { code, label: LANG_LABELS[code], route: '/' + group[code] };
-  }
-
-  toggle(): void {
-    this.isOpen.update((v) => !v);
-  }
-
-  select(lang: LangOption): void {
-    this.isOpen.set(false);
-    this.router.navigateByUrl(lang.route);
-  }
-
-  @HostListener('document:focusin', ['$event'])
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: Event): void {
-    if (!this.elementRef.nativeElement.contains(event.target as Node)) {
-      this.isOpen.set(false);
-    }
-  }
-
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    if (!this.isOpen()) return;
-    this.isOpen.set(false);
-    this.elementRef.nativeElement.querySelector('.lang-switcher__toggle')?.focus();
+      // Only listen globally while open. The user may have opened it before hydration.
+      let listeners: AbortController | undefined;
+      const onToggle = () => {
+        listeners?.abort();
+        if (!menu.open) return;
+        listeners = new AbortController();
+        const options = { signal: listeners.signal };
+        doc.addEventListener('focusin', closeOutside, options);
+        doc.addEventListener('click', closeOutside, options);
+        doc.addEventListener('keydown', onKey, options);
+      };
+      menu.addEventListener('toggle', onToggle);
+      onToggle();
+      destroyRef.onDestroy(() => {
+        menu.removeEventListener('toggle', onToggle);
+        listeners?.abort();
+      });
+    });
   }
 }
