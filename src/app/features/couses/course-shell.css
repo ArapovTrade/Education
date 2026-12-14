@@ -293,7 +293,7 @@
 /* Expose the existing section links when the menu script is unavailable. */
 @media (scripting: none) and (max-width: 950px) {
   .body > .header {
-    position: static;
+    position: relative;
   }
 
   .body > .header .nav {
