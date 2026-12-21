@@ -89,13 +89,6 @@
   padding: 18px var(--plan-padding) 20px;
 }
 
-:host .body #join .price-body :is(.whats-in, .plus-label) {
-  margin: 0 0 10px;
-  color: var(--plan-heading);
-  font-size: .875rem;
-  font-weight: 800;
-}
-
 :host .body #join .feature-row {
   gap: 10px;
   margin: 0 0 10px;
@@ -181,18 +174,24 @@
   }
 
   :host .body #join .pricing-grid {
-    grid-template-rows: auto repeat(3, minmax(min-content, 1fr)) auto auto;
+    /* Align the title, price and optional note across all three plans. */
+    grid-template-rows: repeat(3, auto) repeat(3, minmax(min-content, 1fr)) auto auto;
     row-gap: 0;
   }
 
   :host .body #join .price-card {
     display: grid;
-    grid-row: span 6;
+    grid-row: span 8;
     grid-template-rows: subgrid;
     row-gap: 0;
   }
 
   :host .body #join .price-card .price-head {
+    display: grid;
+    grid-row: span 3;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 0;
     padding-block: 24px 20px;
   }
 

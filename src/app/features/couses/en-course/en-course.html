@@ -19,7 +19,7 @@
      </div>
 
 
-     <nav id="course-navigation" class="nav-links" [class.open]="menu.open()">
+     <nav id="course-navigation" aria-label="Course sections" class="nav-links" [class.open]="menu.open()">
        <a [routerLink]="[]" fragment="about" queryParamsHandling="preserve">Example</a>
        <a [routerLink]="[]" fragment="program" queryParamsHandling="preserve">Program</a>
        <a [routerLink]="[]" fragment="join" queryParamsHandling="preserve">Pricing</a>
@@ -194,10 +194,10 @@
    </div>
  </section>
 
- <section tabindex="-1" id="youtube" class="youtube-section">
+ <section tabindex="-1" id="youtube" class="youtube-section" aria-labelledby="course-videos-title">
    <div class="wrap">
      <div class="section-head youtube-head">
-       <h2>Free videos by Igor Arapov</h2>
+       <h2 id="course-videos-title">Free videos by Igor Arapov</h2>
      </div>
 
 

@@ -17,7 +17,7 @@
         />
       </div>
 
-      <nav id="course-navigation" class="nav-links" [class.open]="menu.open()">
+      <nav id="course-navigation" aria-label="Розділи курсу" class="nav-links" [class.open]="menu.open()">
         <a [routerLink]="[]" fragment="about" queryParamsHandling="preserve">Приклад</a>
         <a [routerLink]="[]" fragment="program" queryParamsHandling="preserve">Програма</a>
         <a [routerLink]="[]" fragment="join" queryParamsHandling="preserve">Тарифи</a>
@@ -202,10 +202,10 @@
     </div>
   </section>
 
-  <section tabindex="-1" id="youtube" class="youtube-section">
+  <section tabindex="-1" id="youtube" class="youtube-section" aria-labelledby="course-videos-title">
     <div class="wrap">
       <div class="section-head youtube-head">
-        <h2>Відкриті відео Ігоря Арапова</h2>
+        <h2 id="course-videos-title">Відкриті відео Ігоря Арапова</h2>
       </div>
 
       <div class="youtube-grid">

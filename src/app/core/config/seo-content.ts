@@ -344,11 +344,20 @@ export const SEO_CONTENT = {
 
 // ---------- Хелпер для JSON-LD (страница курса) ----------
 
+const courseLabels = {
+  ru: { name: 'Обучение трейдингу с нуля', author: 'Игорь Арапов' },
+  ua: { name: 'Навчання трейдингу з нуля', author: 'Ігор Арапов' },
+  en: { name: 'Trading for Beginners', author: 'Igor Arapov' },
+} as const;
+
 export function courseSeo(
   locale: keyof typeof SEO_CONTENT.course,
   lessons: readonly { title: string; description: string }[],
 ): SeoConfig {
   const course = SEO_CONTENT.course[locale];
+  const labels = courseLabels[locale];
+  const courseId = `${course.canonical}#course`;
+  const pageId = `${course.canonical}#webpage`;
   const organizationId = `${BASE_URL}/#organization`;
   const websiteId = `${BASE_URL}/#website`;
   const jsonLd = {
@@ -358,6 +367,7 @@ export function courseSeo(
         '@type': 'Organization',
         '@id': organizationId,
         name: SITE_NAME,
+        url: BASE_URL,
         logo: {
           '@type': 'ImageObject',
           '@id': `${BASE_URL}/#logo`,
@@ -376,9 +386,11 @@ export function courseSeo(
       },
       {
         '@type': 'WebPage',
-        '@id': `${course.canonical}#webpage`,
+        '@id': pageId,
         url: course.canonical,
         name: course.title,
+        description: course.description,
+        mainEntity: { '@id': courseId },
         datePublished: course.publishedTime,
         dateModified: course.modifiedTime,
         isPartOf: { '@id': websiteId },
@@ -386,10 +398,16 @@ export function courseSeo(
       },
       {
         '@type': 'Course',
-        '@id': `${course.canonical}#course`,
+        '@id': courseId,
         url: course.canonical,
         provider: { '@id': organizationId },
-        name: course.title,
+        name: labels.name,
+        author: {
+          '@type': 'Person',
+          '@id': 'https://arapovtrade.com/#person',
+          name: labels.author,
+          url: `https://arapovtrade.com/${locale === 'ua' ? 'uk' : locale}`,
+        },
         description: course.description,
         syllabusSections: lessons.map(({ title, description }) => ({
           '@type': 'Syllabus',
@@ -399,8 +417,8 @@ export function courseSeo(
         datePublished: course.publishedTime,
         dateModified: course.modifiedTime,
         publisher: { '@id': organizationId },
-        isPartOf: { '@id': `${course.canonical}#webpage` },
-        mainEntityOfPage: { '@id': `${course.canonical}#webpage` },
+        isPartOf: { '@id': pageId },
+        mainEntityOfPage: { '@id': pageId },
         inLanguage: course.htmlLang,
       },
     ],

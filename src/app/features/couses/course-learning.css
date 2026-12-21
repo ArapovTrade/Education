@@ -46,9 +46,6 @@
   border-radius: 20px;
   background: radial-gradient(ellipse at 100% 0%, #245e67, transparent 75%), var(--course-navy);
   color: var(--course-white);
-}
-
-:host .body .workshop-question {
   display: flex;
   flex-direction: column;
   padding: clamp(20px, 3vw, 36px);

@@ -47,9 +47,32 @@ describe('Published pages', () => {
             description: lesson.querySelector('p')!.textContent!.trim(),
           }));
           expect(lessons).toHaveLength(6);
-          expect(JSON.parse(schema.textContent!)['@graph']).toContainEqual(
+          const graph = JSON.parse(schema.textContent!)['@graph'];
+          const title = (selector: string) =>
+            root.querySelector(selector)!.textContent!.replace(/\s+/g, ' ').trim();
+          const courseId = course.canonical + '#course';
+          const pageId = course.canonical + '#webpage';
+          expect(graph).toContainEqual(
+            expect.objectContaining({
+              '@type': 'WebPage',
+              '@id': pageId,
+              mainEntity: { '@id': courseId },
+              inLanguage: course.htmlLang,
+            }),
+          );
+          expect(graph).toContainEqual(
             expect.objectContaining({
               '@type': 'Course',
+              '@id': courseId,
+              name: title('main h1'),
+              mainEntityOfPage: { '@id': pageId },
+              inLanguage: course.htmlLang,
+              author: {
+                '@type': 'Person',
+                '@id': 'https://arapovtrade.com/#person',
+                name: title('#course-author-title'),
+                url: 'https://arapovtrade.com/' + course.htmlLang.split('-')[0],
+              },
               url: course.canonical,
               syllabusSections: lessons,
             }),
