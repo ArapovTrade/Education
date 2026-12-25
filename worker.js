@@ -21,6 +21,12 @@ const legacyPages = new Map([
   ['/ru/public-offer-ru', '/ru/public-agreement'],
   ['/ua/public-agreement-ua', '/public-agreement-ua'],
   ['/ua/disclaimer-ua', '/disclaimer-ua'],
+  // Exact legacy routes observed in Cloudflare AI Crawl Control.
+  ['/ua', '/course-ua'],
+  ['/ua/course-ua', '/course-ua'],
+  ['/sitemap_index.xml', '/sitemap.xml'],
+  ['/sitemap.txt', '/sitemap.xml'],
+  ['/sitemaps.xml', '/sitemap.xml'],
 ]);
 
 const canonicalPages = new Set([

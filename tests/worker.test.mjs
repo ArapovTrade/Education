@@ -80,3 +80,32 @@ test('unknown Apple and WordPress endpoints preserve real 404s', async () => {
     assert.equal(response.headers.get('Location'), null);
   }
 });
+
+test('exact former sitemap and Ukrainian course routes from Cloudflare resolve permanently', async () => {
+  for (const [path, target] of [
+    ['/sitemap_index.xml', '/sitemap.xml'],
+    ['/sitemap.txt', '/sitemap.xml'],
+    ['/sitemaps.xml', '/sitemap.xml'],
+    ['/ua', '/course-ua'], ['/ua/', '/course-ua'],
+    ['/ua/course-ua', '/course-ua'], ['/ua/course-ua/', '/course-ua'],
+  ]) {
+    for (const method of ['GET', 'HEAD']) {
+      const result = await visit(path + '?ref=a', { method });
+      assert.equal(result.status, 301, path);
+      assert.equal(result.headers.get('Location'), origin + target + '?ref=a', path);
+    }
+  }
+});
+
+test('unrelated former workshop and security probes are not redirected', async () => {
+  for (const path of [
+    '/reg-workshop/', '/ua/thanks-workshop-ua/', '/bonus-guide/',
+    '/main-HQX6YMNU.js', '/wp-content/uploads/2025/10/dsc_8631-1-scaled.jpg',
+    '/.env.test', '/.git/config', '/backup.sql.gz', '/wp-config.php',
+    '/sitemap_nonexistent.xml',
+  ]) {
+    const result = await visit(path);
+    assert.equal(result.status, 404, path);
+    assert.equal(result.headers.get('Location'), null);
+  }
+});
