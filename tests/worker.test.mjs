@@ -46,3 +46,37 @@ test('worker passes through published assets without changes', async () => {
   });
   assert.equal(response, asset);
 });
+
+test('documented old URLs and canonical trailing slashes redirect directly and preserve queries', async () => {
+  const pairs = [
+    ['/ru', '/ru/course'], ['/ru/', '/ru/course'],
+    ['/en', '/en/course-en'], ['/en/', '/en/course-en'],
+    ['/course', '/course-ua'], ['/course/', '/course-ua'],
+    ['/public-offer-ru/', '/ru/public-agreement'],
+    ['/ru/public-offer-ru/', '/ru/public-agreement'],
+    ['/ua/public-agreement-ua', '/public-agreement-ua'],
+    ['/ua/disclaimer-ua/', '/disclaimer-ua'],
+    ['/ru/course/', '/ru/course'],
+    ['/en/course-en/', '/en/course-en'],
+    ['/course-ua/', '/course-ua'],
+    ['/ru/legal-info/', '/ru/legal-info'],
+  ];
+  for (const [old, target] of pairs) {
+    for (const method of ['GET', 'HEAD']) {
+      const response = await visit(old + '?test=1', { method });
+      assert.equal(response.status, 301, old);
+      assert.equal(response.headers.get('Location'), origin + target + '?test=1', old);
+    }
+  }
+});
+
+test('unknown Apple and WordPress endpoints preserve real 404s', async () => {
+  for (const path of [
+    '/apple-app-site-association', '/.well-known/apple-app-site-association',
+    '/elementor-5174/', '/ru/not-real/', '/en/unknown.js',
+  ]) {
+    const response = await visit(path);
+    assert.equal(response.status, 404, path);
+    assert.equal(response.headers.get('Location'), null);
+  }
+});

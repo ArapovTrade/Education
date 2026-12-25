@@ -4,9 +4,9 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve -o",
-    "build": "ng build && cp dist/arapov-education/browser/index.csr.html dist/arapov-education/browser/index.html",
+    "build": "ng build && cp dist/arapov-education/browser/index.csr.html dist/arapov-education/browser/index.html && node tools/retain-bundles.mjs",
     "watch": "ng build --watch --configuration development",
-    "test": "node --test tests/worker.test.mjs && ng test",
+    "test": "node --test tests/*.test.mjs && ng test",
     "serve:ssr:arapov-education": "node dist/arapov-education/server/server.mjs"
   },
   "private": true,

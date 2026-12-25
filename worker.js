@@ -11,6 +11,26 @@ const offerRedirects = new Map([
   ],
 ]);
 
+// Exact predecessors documented by Google Search Console. Do not redirect
+// unrelated paths (such as Apple association files or unknown WordPress pages).
+const legacyPages = new Map([
+  ['/ru', '/ru/course'],
+  ['/en', '/en/course-en'],
+  ['/course', '/course-ua'],
+  ['/public-offer-ru', '/ru/public-agreement'],
+  ['/ru/public-offer-ru', '/ru/public-agreement'],
+  ['/ua/public-agreement-ua', '/public-agreement-ua'],
+  ['/ua/disclaimer-ua', '/disclaimer-ua'],
+]);
+
+const canonicalPages = new Set([
+  '/ru/course', '/en/course-en', '/course-ua',
+  '/ru/privacy-policy', '/en/privacy-policy-en', '/privacy-policy-ua',
+  '/ru/disclaimer-ru', '/en/disclaimer-en', '/disclaimer-ua',
+  '/ru/public-agreement', '/en/public-agreement-en', '/public-agreement-ua',
+  '/ru/legal-info', '/en/legal-info', '/legal-info-ua',
+]);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -24,6 +44,17 @@ export default {
     if (['/', '/index.csr', '/index.csr/', '/index.csr.html'].includes(url.pathname)) {
       url.pathname = '/course-ua';
       return Response.redirect(url.toString(), 301);
+    }
+
+    // Only normalize public GET/HEAD navigations, and preserve parameters.
+    if (request.method === 'GET' || request.method === 'HEAD') {
+      const withoutSlash = url.pathname.length > 1 && url.pathname.endsWith('/')
+        ? url.pathname.slice(0, -1) : url.pathname;
+      const target = legacyPages.get(withoutSlash);
+      if (target || (withoutSlash !== url.pathname && canonicalPages.has(withoutSlash))) {
+        url.pathname = target ?? withoutSlash;
+        return Response.redirect(url.toString(), 301);
+      }
     }
 
     const assetResponse = await env.ASSETS.fetch(request);

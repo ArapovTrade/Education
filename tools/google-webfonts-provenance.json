@@ -1,0 +1,145 @@
+{
+  "source": "Google Fonts font-face blocks already served by this site; unchanged WOFF2 bytes and font-face declarations",
+  "files": [
+    {
+      "source": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2",
+      "path": "public/assets/fonts/google-webfonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2",
+      "size": 18780,
+      "sha256": "1edcfd00add24ab7d3d5615c581ebcfcb05f18490679092d25ed39551dba086c"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "path": "public/assets/fonts/google-webfonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "size": 48368,
+      "sha256": "7607354f1c7c3affaa83d5efbc70b35528d5f4a9d2976f5537c21a5ffc9caa90"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2",
+      "path": "public/assets/fonts/google-webfonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2",
+      "size": 18908,
+      "sha256": "3200c2fa36ae1ea9bf3090889e9c3fb97cab4422df551400eb46c2dca3c93ae3"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+      "path": "public/assets/fonts/google-webfonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+      "size": 85164,
+      "sha256": "8bfb02595f5ea5b0869793008207c2b3cd9f8bebb4760c53f761c23c5d80b110"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2",
+      "path": "public/assets/fonts/google-webfonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2",
+      "size": 25988,
+      "sha256": "3dbdfc81234bd786067d769931f1d0906c68d28680f642b5a3f2de7b46abb0fe"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2",
+      "path": "public/assets/fonts/google-webfonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2",
+      "size": 11332,
+      "sha256": "9f4d457df581f97116a801ebbb317f42fd18c15362ac63622dcd783d757de798"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+      "path": "public/assets/fonts/google-webfonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+      "size": 10300,
+      "sha256": "b3d4ae8f6a279afbc6693def1554dfdd725aa35e3fef0ded09e227c644a858be"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJ3xzA.woff2",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJ3xzA.woff2",
+      "size": 49648,
+      "sha256": "c9746ad68c8a1a94e9d8981ae5093fd4df05b6809e8b5afecd08df1a3bdb7e62"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJDxzGOF.woff2",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJDxzGOF.woff2",
+      "size": 36092,
+      "sha256": "6c7da0f28380bd95715abcec8ac491c5c771717ddc52027d3262a98ddcc1bb55"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJLxzGOF.woff2",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJLxzGOF.woff2",
+      "size": 15836,
+      "sha256": "67224079ebe4bb8c2dbc5d40323ef80b62321be9f9413a794d6919292bbcb4c3"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJPxzGOF.woff2",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJPxzGOF.woff2",
+      "size": 43656,
+      "sha256": "82f3d1ef00b007dda2ba6ba96b0590defd6953295fea2f666cc1f41c9c379170"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJnxzGOF.woff2",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/pe0AMImSLYBIv1o4X1M8ce2xCx3yop4tQpF_MeTm0lfUVwoNnq4CLz0_kJnxzGOF.woff2",
+      "size": 26320,
+      "sha256": "3307d33c61bd204440cd7bf2624513399dbb20c7c3931e77de50c3607908a7a8"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe0OMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t3NeCAAFOvV9SNjBw3uBZFI.woff2",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/pe0OMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t3NeCAAFOvV9SNjBw3uBZFI.woff2",
+      "size": 33664,
+      "sha256": "4be6f9dbae9e9bf7b5b96ad382f2ee205eb0b9b05ac1c4dc5efed9a22275dfc8"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe0OMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t3NeCAAFOvV9SNjBwHuBZFI.woff2",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/pe0OMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t3NeCAAFOvV9SNjBwHuBZFI.woff2",
+      "size": 42412,
+      "sha256": "16a014eb9550fc87cd107551f73c0212d935a6a3ef85c97d9c19b83c1bda00b0"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe0OMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t3NeCAAFOvV9SNjBwXuBZFI.woff2",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/pe0OMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t3NeCAAFOvV9SNjBwXuBZFI.woff2",
+      "size": 16212,
+      "sha256": "5558d25b3aef77b3a5b629499789a4f838fd75432066b4e4ce06ae4651d379fd"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe0OMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t3NeCAAFOvV9SNjBynuBZFI.woff2",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/pe0OMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t3NeCAAFOvV9SNjBynuBZFI.woff2",
+      "size": 25012,
+      "sha256": "1537954a164ca754f6b82b5e54dc01e91f19d0e8fb70ced4eb963509842d0b7e"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/nunitosans/v19/pe0OMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t3NeCAAFOvV9SNjBznuB.woff2",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/pe0OMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t3NeCAAFOvV9SNjBznuB.woff2",
+      "size": 47308,
+      "sha256": "5705f01019fbc265ef1873a9a0636dc0b350761e10d42f451df5427f4788eb7a"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/russoone/v18/Z9XUDmZRWg6M1LvRYsHOwcmJrrg.woff2",
+      "path": "public/assets/fonts/google-webfonts/russoone/Z9XUDmZRWg6M1LvRYsHOwcmJrrg.woff2",
+      "size": 4344,
+      "sha256": "de16bb1d4eded3c541fd42f5ca251e71799d388745ecb0c388c227a504d6e64f"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/russoone/v18/Z9XUDmZRWg6M1LvRYsHOy8mJrrg.woff2",
+      "path": "public/assets/fonts/google-webfonts/russoone/Z9XUDmZRWg6M1LvRYsHOy8mJrrg.woff2",
+      "size": 4492,
+      "sha256": "ae0eadf1b084ac50848e104486c8e929b4b702d8103a1ee064aa3d223dca7ed5"
+    },
+    {
+      "source": "https://fonts.gstatic.com/s/russoone/v18/Z9XUDmZRWg6M1LvRYsHOz8mJ.woff2",
+      "path": "public/assets/fonts/google-webfonts/russoone/Z9XUDmZRWg6M1LvRYsHOz8mJ.woff2",
+      "size": 7344,
+      "sha256": "8a6b754cd3bc5ad2bf0d0308bbd9c1b7f6b4ecdd915982ffedf50ed18fed4a46"
+    }
+  ],
+  "licenses": [
+    {
+      "family": "inter",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+      "path": "public/assets/fonts/google-webfonts/inter/OFL.txt",
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "family": "nunitosans",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunitosans/OFL.txt",
+      "path": "public/assets/fonts/google-webfonts/nunitosans/OFL.txt",
+      "sha256": "efbb0c9e864cef973982d9a17567e6be5c3d1759695574586f3f18c7ecca064b"
+    },
+    {
+      "family": "russoone",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/russoone/OFL.txt",
+      "path": "public/assets/fonts/google-webfonts/russoone/OFL.txt",
+      "sha256": "3ac1301549523d9861fedca12871f24e575fbd26d520632fc00ba849b471d275"
+    }
+  ]
+}
