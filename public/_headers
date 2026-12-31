@@ -1,0 +1,17 @@
+# Angular output-hashed bundles only. HTML, manifests, unversioned CSS and
+# payment destinations keep their current revalidation policy.
+/main-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/chunk-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/polyfills-*.js
+  Cache-Control: public, max-age=31536000, immutable
+/styles-*.css
+  Cache-Control: public, max-age=31536000, immutable
+# Locally hosted fonts have stable vendor filenames; cache for a week, not forever.
+/assets/fonts/google-webfonts/inter/*.woff2
+  Cache-Control: public, max-age=604800
+/assets/fonts/google-webfonts/nunitosans/*.woff2
+  Cache-Control: public, max-age=604800
+/assets/fonts/google-webfonts/russoone/*.woff2
+  Cache-Control: public, max-age=604800
