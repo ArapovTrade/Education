@@ -12,9 +12,9 @@ const SITE_NAME = 'Arapov Education';
 // ---------- Курс (лендинг) ----------
 
 const courseRuMetadata = {
-  title: 'Обучение трейдингу с нуля — курс Игоря Арапова',
+  title: 'Курс трейдинга с нуля: самостоятельно или с наставником | Игорь Арапов',
   description:
-    'Курс трейдинга для начинающих. Узнайте, как работает биржа, научитесь читать график цены и попробуйте первую сделку на учебном счёте.',
+    'Платное обучение трейдингу от Игоря Арапова: курс в записи $200, группа в Zoom $750, индивидуально $1500 с годом сопровождения. Сравните форматы.',
 };
 
 const courseRu: SeoConfig = {
@@ -36,9 +36,9 @@ const courseRu: SeoConfig = {
 };
 
 const courseEnMetadata = {
-  title: 'Trading for Beginners — Igor Arapov’s Course',
+  title: 'Beginner Trading Course: Self-Paced or Mentored | Igor Arapov',
   description:
-    'A trading course for beginners. Learn how exchanges work, how to read a price chart, and how to place your first trade on a practice account.',
+    'Paid trading education with Igor Arapov: recorded course $200, small-group Zoom lessons $750, one-to-one $1500 with a year of support. Compare plans.',
 };
 
 const courseEn: SeoConfig = {
@@ -61,9 +61,9 @@ const courseEn: SeoConfig = {
 
 
 const courseUaMetadata = {
-  title: 'Навчання трейдингу з нуля — курс Ігоря Арапова',
+  title: 'Курс трейдингу з нуля: самостійно або з наставником | Ігор Арапов',
   description:
-    'Курс трейдингу для початківців. Дізнайтеся, як працює біржа, навчіться читати графік ціни та спробуйте укласти першу угоду на навчальному рахунку.',
+    'Платне навчання трейдингу від Ігоря Арапова: курс у записі $200, група в Zoom $750, індивідуально $1500 із роком супроводу. Порівняйте формати.',
 };
 
 const courseUa: SeoConfig = {
